@@ -3,16 +3,20 @@
 LMOSystemUIClock is the default AOSP clock plugin but with different font styles.
 
 ## Build and Installation
-- You can build this project easily with Android Studio.
+- This project is built as part of the AOSP tree with Android.bp/Soong. Add
+  `LMOSystemUIClock` to your `PRODUCT_PACKAGES` and build it with
+  `m LMOSystemUIClock`.
 - For testing, your device's Android version should match the plugin version.
-  For example, the `sixteen-qpr0` branch will support devices running Android 16 QPR0 only.
+  For example, the `seventeen` branch will support devices running Android 17.
 - **Note:** This plugin should be signed with the platform key.
-- In Android Studio, it will be signed with the AOSP test platform key by default.
+- The Gradle project is provided for development convenience only. Its checked-in
+  `system_libs` jars are tied to a specific platform version and must be refreshed
+  when rebasing the plugin.
 
 ## License
 This project is licensed under the Apache License 2.0.
 ```
-  SPDX-FileCopyrightText: 2024-2025 The LibreMobileOS Foundation
+  SPDX-FileCopyrightText: 2024-2026 The LibreMobileOS Foundation
   SPDX-License-Identifier: Apache-2.0
 ```
 

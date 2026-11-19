@@ -1,6 +1,6 @@
 /*
  * SPDX-FileCopyrightText: 2021 The Android Open Source Project
- * SPDX-FileCopyrightText: 2024-2025 The LibreMobileOS Foundation
+ * SPDX-FileCopyrightText: 2024-2026 The LibreMobileOS Foundation
  * SPDX-License-Identifier: Apache-2.0
  */
 
@@ -16,7 +16,6 @@ import android.text.Layout
 import android.text.TextUtils
 import android.text.format.DateFormat
 import android.util.AttributeSet
-import android.util.MathUtils.constrainedMap
 import android.util.TypedValue.COMPLEX_UNIT_PX
 import android.view.Gravity
 import android.view.View
@@ -24,27 +23,24 @@ import android.view.View.MeasureSpec.EXACTLY
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
-import android.os.Handler
-import android.os.SystemClock
 import androidx.core.content.res.ResourcesCompat
 import com.android.app.animation.Interpolators
 import com.android.internal.annotations.VisibleForTesting
-import com.android.systemui.animation.GlyphCallback
 import com.android.systemui.animation.TextAnimator
 import com.android.systemui.animation.TextAnimatorListener
 import com.android.systemui.animation.TypefaceVariantCacheImpl
+import com.android.systemui.customization.clocks.ClockLogger
+import com.android.systemui.customization.clocks.ClockLogger.Companion.escapeTime
+import com.android.systemui.log.LogcatOnlyMessageBuffer
 import com.android.systemui.log.core.LogLevel
-import com.android.systemui.log.core.LogcatOnlyMessageBuffer
 import com.android.systemui.log.core.MessageBuffer
-import com.android.systemui.plugins.clocks.ClockLogger
-import com.android.systemui.plugins.clocks.ClockLogger.Companion.escapeTime
+import com.android.systemui.plugins.keyguard.VMeasurePoint
+import com.android.systemui.plugins.keyguard.ui.clocks.ClockViewIds
 import java.io.PrintWriter
 import java.util.Calendar
 import java.util.Locale
 import java.util.TimeZone
 import kotlin.math.min
-import kotlin.math.abs
-import kotlin.math.roundToInt
 
 /**
  * Displays the time with the hour positioned above the minutes (ie: 09 above 30 is 9:30). The
@@ -70,8 +66,6 @@ constructor(
             logger = ClockLogger(this, value, TAG)
         }
 
-    var hasCustomPositionUpdatedAnimation: Boolean = false
-
     private val time = Calendar.getInstance()
 
     private var dozingWeightInternal: Int
@@ -80,6 +74,7 @@ constructor(
 
     private var format: CharSequence? = null
     private var descFormat: CharSequence? = null
+    private var lastUse24HourFormat = DateFormat.is24HourFormat(context)
 
     @ColorInt private var dozingColor = 0
     @ColorInt private var lockScreenColor = 0
@@ -88,10 +83,7 @@ constructor(
     private var chargeAnimationDelay: Int
     private var textAnimator: TextAnimator? = null
     private var onTextAnimatorInitialized: ((TextAnimator) -> Unit)? = null
-
-    private var translateForCenterAnimation = false
-    private val parentWidth: Int
-        get() = (parent as View).measuredWidth
+    private var centerVertically = false
 
     // last text size which is not constrained by view height
     private var lastUnconstrainedTextSize: Float = Float.MAX_VALUE
@@ -178,84 +170,13 @@ constructor(
     override fun onAttachedToWindow() {
         logger.d("onAttachedToWindow")
         super.onAttachedToWindow()
-        configureBurnInProtectionDp(horizontalDp = 32f, verticalDp = 64f)
-        updateBurnInOffsets()
         refreshFormat()
-    }
-
-    override fun onDetachedFromWindow() {
-        removeCallbacks(burnInTicker)
-        burnInTickerPosted = false
-        super.onDetachedFromWindow()
-    }
-
-    override fun onVisibilityAggregated(isVisible: Boolean) {
-        super.onVisibilityAggregated(isVisible)
-        if (isVisible) {
-            if (isDozing) {
-                scheduleNextBurnInTick()
-            }
-        } else {
-            removeCallbacks(burnInTicker)
-            burnInTickerPosted = false
-        }
     }
 
     /** Whether to use a bolded version based on the user specified fontWeightAdjustment. */
     fun useBoldedVersion(): Boolean {
         // "Bold text" fontWeightAdjustment is 300.
         return resources.configuration.fontWeightAdjustment > 100
-    }
-
-    private var burnInEnabled = false
-    private var burnInMaxAmplitudeX = 0   // pixels
-    private var burnInMaxAmplitudeY = 0   // pixels
-    private var burnInOffsetX = 0f
-    private var burnInOffsetY = 0f
-    private var baseTranslationX = 0f
-    private var baseTranslationY = 0f
-    private var burnInTickerPosted = false
-    private val burnInTicker = Runnable { onBurnInTick() }
-    private var isDozing = false
-    private var lastAodOffsetX = 0f
-    private var lastAodOffsetY = 0f
-
-    fun configureBurnInProtectionDp(horizontalDp: Float, verticalDp: Float) {
-        val d = resources.displayMetrics.density
-        configureBurnInProtectionPx((horizontalDp * d).roundToInt(), (verticalDp * d).roundToInt())
-    }
-
-    fun configureBurnInProtectionPx(maxAmplitudeXPx: Int, maxAmplitudeYPx: Int) {
-        burnInMaxAmplitudeX = maxAmplitudeXPx
-        burnInMaxAmplitudeY = maxAmplitudeYPx
-        burnInEnabled = (maxAmplitudeXPx > 0 || maxAmplitudeYPx > 0)
-        updateBurnInOffsets()
-    }
-
-    fun setDozeState(dozing: Boolean) {
-        if (isDozing == dozing) return
-        isDozing = dozing
-        if (dozing) {
-            updateBurnInOffsets()
-            if (lastAodOffsetX != 0f || lastAodOffsetY != 0f) {
-                burnInOffsetX = lastAodOffsetX
-                burnInOffsetY = lastAodOffsetY
-                updateTranslationFromOffsets()
-            }
-            scheduleNextBurnInTick()
-        } else {
-            removeCallbacks(burnInTicker)
-            burnInTickerPosted = false
-            lastAodOffsetX = burnInOffsetX
-            lastAodOffsetY = burnInOffsetY
-            animateBurnInReturn()
-        }
-    }
-
-    fun setBaseTranslation(x: Float, y: Float) {
-        baseTranslationX = x
-        baseTranslationY = y
-        updateBurnInOffsets()
     }
 
     fun refreshTime() {
@@ -268,7 +189,6 @@ constructor(
         // wrap_content width and TextView always relayouts for this). This avoids needless relayout
         // if the text didn't actually change.
         if (TextUtils.equals(text, formattedText)) {
-            updateBurnInOffsets()
             return
         }
 
@@ -284,76 +204,8 @@ constructor(
             logger.d("refreshTime: done updating textAnimator layout")
         }
 
-        updateBurnInOffsets()
         requestLayout()
         logger.d("refreshTime: after requestLayout")
-    }
-
-    private fun onBurnInTick() {
-        if (burnInEnabled && isShown) {
-            updateBurnInOffsets()
-        }
-        scheduleNextBurnInTick()
-    }
-
-    private fun scheduleNextBurnInTick() {
-        if (burnInTickerPosted) return
-        val nowWall = System.currentTimeMillis()
-        val msToNextMinute = 60_000L - (nowWall % 60_000L)
-        val whenUptime = SystemClock.uptimeMillis() + msToNextMinute
-        removeCallbacks(burnInTicker)
-        val h: Handler? = handler
-        if (h != null) {
-            h.postAtTime(burnInTicker, whenUptime)
-        } else {
-            postDelayed(burnInTicker, msToNextMinute)
-        }
-        burnInTickerPosted = true
-        post { burnInTickerPosted = false }
-    }
-
-    private fun animateBurnInReturn() {
-        val startOffsetX = burnInOffsetX
-        val startOffsetY = burnInOffsetY
-        val startTime = System.currentTimeMillis()
-        val duration = 300L
-        val anim = object : Runnable {
-            override fun run() {
-                val elapsed = System.currentTimeMillis() - startTime
-                val progress = (elapsed.toFloat() / duration).coerceIn(0f, 1f)
-                burnInOffsetX = startOffsetX * (1f - progress)
-                burnInOffsetY = startOffsetY * (1f - progress)
-                updateTranslationFromOffsets()
-                if (progress < 1f) postDelayed(this, 16)
-            }
-        }
-        post(anim)
-    }
-
-    private fun updateBurnInOffsets() {
-        if (!burnInEnabled) return
-        burnInOffsetX = getBurnInOffsetPx(burnInMaxAmplitudeX, true).toFloat()
-        burnInOffsetY = getBurnInOffsetPx(burnInMaxAmplitudeY, false).toFloat()
-        updateTranslationFromOffsets()
-        if (isDozing) {
-            lastAodOffsetX = burnInOffsetX
-            lastAodOffsetY = burnInOffsetY
-        }
-    }
-
-    private fun updateTranslationFromOffsets() {
-        translationX = baseTranslationX + burnInOffsetX
-        translationY = baseTranslationY + burnInOffsetY
-    }
-
-    private fun getBurnInOffsetPx(amplitudePx: Int, xAxis: Boolean): Int {
-        if (amplitudePx <= 0) return 0
-        val minutes = System.currentTimeMillis() / MILLIS_PER_MIN
-        val period = if (xAxis) BURN_IN_PERIOD_X_MIN else BURN_IN_PERIOD_Y_MIN
-        val phase = ((minutes % period).toFloat() / period.toFloat())
-        val up = if (phase < 0.5f) (phase * 2f) else ((1f - phase) * 2f)
-        val centered = (up - 0.5f) * 2f
-        return (centered * amplitudePx).roundToInt()
     }
 
     fun onTimeZoneChanged(timeZone: TimeZone?) {
@@ -369,11 +221,12 @@ constructor(
 
     @SuppressLint("DrawAllocation")
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        logger.onMeasure(widthMeasureSpec, heightMeasureSpec)
+        logger.onMeasure(VMeasurePoint.fromSpecs(widthMeasureSpec, heightMeasureSpec))
 
-        if (!isSingleLineInternal && MeasureSpec.getMode(heightMeasureSpec) == EXACTLY) {
+        if (!isSingleLineInternal && View.MeasureSpec.getMode(heightMeasureSpec) == EXACTLY) {
             // Call straight into TextView.setTextSize to avoid setting lastUnconstrainedTextSize
-            val size = min(lastUnconstrainedTextSize, MeasureSpec.getSize(heightMeasureSpec) / 2F)
+            val size =
+                min(lastUnconstrainedTextSize, View.MeasureSpec.getSize(heightMeasureSpec) / 2F)
             super.setTextSize(COMPLEX_UNIT_PX, size)
         }
 
@@ -386,31 +239,29 @@ constructor(
                         onTextAnimatorInitialized = null
                     }
             }
-
-        if (hasCustomPositionUpdatedAnimation) {
-            // Expand width to avoid clock being clipped during stepping animation
-            val targetWidth = measuredWidth + MeasureSpec.getSize(widthMeasureSpec) / 2
-
-            // This comparison is effectively a check if we're in splitshade or not
-            translateForCenterAnimation = parentWidth > targetWidth
-            if (translateForCenterAnimation) {
-                setMeasuredDimension(targetWidth, measuredHeight)
-            }
-        } else {
-            translateForCenterAnimation = false
-        }
     }
 
     override fun onDraw(canvas: Canvas) {
-        canvas.save()
-        if (translateForCenterAnimation) {
-            canvas.translate(parentWidth / 4f, 0f)
+        val textLayout = layout
+        val verticalOffset =
+            if (centerVertically && textLayout != null) {
+                (height - textLayout.height) / 2f
+            } else {
+                0f
+            }
+
+        if (verticalOffset != 0f) {
+            canvas.save()
+            canvas.translate(0f, verticalOffset)
         }
 
         logger.onDraw("$text")
         // intentionally doesn't call super.onDraw here or else the text will be rendered twice
         textAnimator?.draw(canvas)
-        canvas.restore()
+
+        if (verticalOffset != 0f) {
+            canvas.restore()
+        }
     }
 
     override fun invalidate() {
@@ -550,25 +401,6 @@ constructor(
         )
     }
 
-    // The offset of each glyph from where it should be.
-    private var glyphOffsets = mutableListOf(0.0f, 0.0f, 0.0f, 0.0f)
-
-    private var lastSeenAnimationProgress = 1.0f
-
-    // If the animation is being reversed, the target offset for each glyph for the "stop".
-    private var animationCancelStartPosition = mutableListOf(0.0f, 0.0f, 0.0f, 0.0f)
-    private var animationCancelStopPosition = 0.0f
-
-    // Whether the currently playing animation needed a stop (and thus, is shortened).
-    private var currentAnimationNeededStop = false
-
-    private val glyphFilter: GlyphCallback = { positionedGlyph, _ ->
-        val idx: Int = positionedGlyph.lineNo * DIGITS_PER_LINE + positionedGlyph.glyphIndex
-        if (idx in 0 until glyphOffsets.size) {
-            positionedGlyph.x += glyphOffsets[idx]
-        }
-    }
-
     /**
      * Set text style with an optional animation.
      * - By passing -1 to weight, the view preserves its current weight.
@@ -588,7 +420,7 @@ constructor(
         delay: Long,
         onAnimationEnd: Runnable?,
     ) {
-        val style = TextAnimator.Style(color = color)
+        val style = TextAnimator.Style(fVar = "'wght' $weight", color = color)
         val animation =
             TextAnimator.Animation(
                 animate = animate && isAnimationEnabled,
@@ -597,28 +429,19 @@ constructor(
                 startDelay = delay,
                 onAnimationEnd = onAnimationEnd,
             )
-        textAnimator?.let {
-            it.setTextStyle(
-                style.withUpdatedFVar(it.fontVariationUtils, weight = weight),
-                animation,
-            )
-            it.glyphFilter = glyphFilter
-        }
+        textAnimator?.let { it.setTextStyle(style, animation) }
             ?: run {
                 // when the text animator is set, update its start values
                 onTextAnimatorInitialized = { textAnimator ->
-                    textAnimator.setTextStyle(
-                        style.withUpdatedFVar(textAnimator.fontVariationUtils, weight = weight),
-                        animation.copy(animate = false),
-                    )
-                    textAnimator.glyphFilter = glyphFilter
+                    textAnimator.setTextStyle(style, animation.copy(animate = false))
                 }
             }
     }
 
-    fun refreshFormat() = refreshFormat(DateFormat.is24HourFormat(context))
+    fun refreshFormat() = refreshFormat(lastUse24HourFormat)
 
     fun refreshFormat(use24HourFormat: Boolean) {
+        lastUse24HourFormat = use24HourFormat
         Patterns.update(context)
 
         format =
@@ -646,101 +469,11 @@ constructor(
         pw.println("    dozingColor=$dozingColor")
         pw.println("    lockScreenColor=$lockScreenColor")
         pw.println("    time=$time")
-        pw.println("    burnInEnabled=$burnInEnabled")
-        pw.println("    burnInMaxAmplitudeX=$burnInMaxAmplitudeX")
-        pw.println("    burnInMaxAmplitudeY=$burnInMaxAmplitudeY")
-        pw.println("    baseTranslation=($baseTranslationX,$baseTranslationY)")
-    }
-
-    private val moveToCenterDelays: List<Int>
-        get() = if (isLayoutRtl) MOVE_LEFT_DELAYS else MOVE_RIGHT_DELAYS
-
-    private val moveToSideDelays: List<Int>
-        get() = if (isLayoutRtl) MOVE_RIGHT_DELAYS else MOVE_LEFT_DELAYS
-
-    /**
-     * Offsets the glyphs of the clock for the step clock animation.
-     *
-     * The animation makes the glyphs of the clock move at different speeds, when the clock is
-     * moving horizontally.
-     *
-     * @param clockStartLeft the [getLeft] position of the clock, before it started moving.
-     * @param clockMoveDirection the direction in which it is moving. A positive number means right,
-     *   and negative means left.
-     * @param moveFraction fraction of the clock movement. 0 means it is at the beginning, and 1
-     *   means it finished moving.
-     */
-    fun offsetGlyphsForStepClockAnimation(
-        clockStartLeft: Int,
-        clockMoveDirection: Int,
-        moveFraction: Float,
-    ) {
-        val isMovingToCenter = if (isLayoutRtl) clockMoveDirection < 0 else clockMoveDirection > 0
-        // The sign of moveAmountDeltaForDigit is already set here
-        // we can interpret (left - clockStartLeft) as (destinationPosition - originPosition)
-        // so we no longer need to multiply direct sign to moveAmountDeltaForDigit
-        val currentMoveAmount = left - clockStartLeft
-        for (i in 0 until NUM_DIGITS) {
-            val digitFraction =
-                getDigitFraction(
-                    digit = i,
-                    isMovingToCenter = isMovingToCenter,
-                    fraction = moveFraction,
-                )
-            val moveAmountForDigit = currentMoveAmount * digitFraction
-            val moveAmountDeltaForDigit = moveAmountForDigit - currentMoveAmount
-            glyphOffsets[i] = moveAmountDeltaForDigit
-        }
-        invalidate()
-    }
-
-    /**
-     * Offsets the glyphs of the clock for the step clock animation.
-     *
-     * The animation makes the glyphs of the clock move at different speeds, when the clock is
-     * moving horizontally. This method uses direction, distance, and fraction to determine offset.
-     *
-     * @param distance is the total distance in pixels to offset the glyphs when animation
-     *   completes. Negative distance means we are animating the position towards the center.
-     * @param fraction fraction of the clock movement. 0 means it is at the beginning, and 1 means
-     *   it finished moving.
-     */
-    fun offsetGlyphsForStepClockAnimation(distance: Float, fraction: Float) {
-        for (i in 0 until NUM_DIGITS) {
-            val dir = if (isLayoutRtl) -1 else 1
-            val digitFraction =
-                getDigitFraction(digit = i, isMovingToCenter = distance > 0, fraction = fraction)
-            val moveAmountForDigit = dir * distance * digitFraction
-            glyphOffsets[i] = moveAmountForDigit
-
-            if (distance > 0) {
-                // If distance > 0 then we are moving from the left towards the center. We need to
-                // ensure that the glyphs are offset to the initial position.
-                glyphOffsets[i] -= dir * distance
-            }
-        }
-        invalidate()
     }
 
     override fun onRtlPropertiesChanged(layoutDirection: Int) {
         textAlignment = TEXT_ALIGNMENT_CENTER
         super.onRtlPropertiesChanged(layoutDirection)
-    }
-
-    private fun getDigitFraction(digit: Int, isMovingToCenter: Boolean, fraction: Float): Float {
-        // The delay for the digit, in terms of fraction.
-        // (i.e. the digit should not move during 0.0 - 0.1).
-        val delays = if (isMovingToCenter) moveToCenterDelays else moveToSideDelays
-        val digitInitialDelay = delays[digit] * MOVE_DIGIT_STEP
-        return MOVE_INTERPOLATOR.getInterpolation(
-            constrainedMap(
-                /* rangeMin= */ 0.0f,
-                /* rangeMax= */ 1.0f,
-                /* valueMin= */ digitInitialDelay,
-                /* valueMax= */ digitInitialDelay + AVAILABLE_ANIMATION_TIME,
-                /* value= */ fraction,
-            )
-        )
     }
 
     /**
@@ -789,40 +522,23 @@ constructor(
         private const val COLOR_ANIM_DURATION: Long = 400
         private const val NUM_CLOCK_FONT_ANIMATION_STEPS = 30
 
-        private const val MILLIS_PER_MIN = 60_000L
-        private const val BURN_IN_PERIOD_X_MIN = 83
-        private const val BURN_IN_PERIOD_Y_MIN = 521
-
-        // Constants for the animation
-        private val MOVE_INTERPOLATOR = Interpolators.EMPHASIZED
-
-        // Positions and digit layout for step animation
-        private const val NUM_DIGITS = 4
-        private const val DIGITS_PER_LINE = 2
-
-        // Stepping delays per digit for directional movement
-        private val MOVE_LEFT_DELAYS = listOf(0, 1, 2, 3)
-        private val MOVE_RIGHT_DELAYS = listOf(1, 0, 3, 2)
-
-        // Delay per digit in fraction-of-animation units and available animation window
-        private const val MOVE_DIGIT_STEP = 0.033f
-        private const val AVAILABLE_ANIMATION_TIME = 1.0f - MOVE_DIGIT_STEP * (NUM_DIGITS - 1)
-
         fun getSmallClockView(context: Context, clockId: String): AnimatableClockView {
             return AnimatableClockView(context).apply {
+                id = ClockViewIds.LOCKSCREEN_CLOCK_VIEW_SMALL
                 layoutParams = FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT,
                     Gravity.START
                 )
                 gravity = Gravity.START
                 textAlignment = TEXT_ALIGNMENT_CENTER
                 textSize = context.resources.getDimension(R.dimen.small_clock_text_size)
-                typeface = ResourcesCompat.getFont(context, selectFont(clockId))
+                typeface = ResourcesCompat.getFont(context, LMOClockCatalog.fontRes(clockId))
                 isElegantTextHeight = false
                 fontFeatureSettings = "pnum"
                 includeFontPadding = false
                 isSingleLineInternal = true
+                centerVertically = true
                 chargeAnimationDelay = 350
                 dozingWeightInternal = 200
                 lockScreenWeightInternal = 400
@@ -831,6 +547,7 @@ constructor(
 
         fun getLargeClockView(context: Context, clockId: String): AnimatableClockView {
             return AnimatableClockView(context).apply {
+                id = ClockViewIds.LOCKSCREEN_CLOCK_VIEW_LARGE
                 layoutParams = FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -839,7 +556,7 @@ constructor(
                 gravity = Gravity.CENTER_HORIZONTAL
                 textAlignment = TEXT_ALIGNMENT_CENTER
                 textSize = context.resources.getDimension(R.dimen.large_clock_text_size)
-                typeface = ResourcesCompat.getFont(context, selectFont(clockId))
+                typeface = ResourcesCompat.getFont(context, LMOClockCatalog.fontRes(clockId))
                 includeFontPadding = false
                 fontFeatureSettings = "tnum"
                 isElegantTextHeight = false
@@ -847,35 +564,6 @@ constructor(
                 chargeAnimationDelay = 200
                 dozingWeightInternal = 200
                 lockScreenWeightInternal = 400
-            }
-        }
-
-        fun getLineSpaceByClockId(clockId: String): Int {
-            return when (clockId) {
-                BLAKA_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_blaka
-                SFPRO_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_sfpro
-                NOTHINGDOT_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_nothingdot
-                else -> R.dimen.keyguard_clock_line_spacing_scale
-            }
-        }
-
-        private fun selectFont(clockId: String): Int {
-            return when (clockId) {
-                ALBERT_SANS_CLOCK_ID -> R.font.albertsans
-                BLAKA_CLOCK_ID -> R.font.blaka
-                MYSTERY_QUEST_CLOCK_ID -> R.font.mysteryquest
-                RIDGE_CLOCK_ID -> R.font.ridge
-                BEAUTY_CLOCK_ID -> R.font.beauty
-                SFPRO_CLOCK_ID -> R.font.sfpro_semibold_rounded
-                ACCURATIST_CLOCK_ID -> R.font.accuratist
-                NOTHINGDOT_CLOCK_ID -> R.font.nothingdot
-                ASIMOVIAN_CLOCK_ID -> R.font.asimovian
-                ASIMOVIAN_CLOCK_ID -> R.font.asimovian
-                CABINSKETCH_CLOCK_ID -> R.font.cabinsketch
-                INDIEFLOWER_CLOCK_ID -> R.font.indieflower
-                SPECIALELITE_CLOCK_ID -> R.font.specialelite
-                DEADJIM_CLOCK_ID -> R.font.deadjim
-                else -> R.font.accuratist
             }
         }
     }

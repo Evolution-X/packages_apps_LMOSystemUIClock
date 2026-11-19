@@ -1,39 +1,37 @@
 /*
  * SPDX-FileCopyrightText: 2022 The Android Open Source Project
- * SPDX-FileCopyrightText: 2024-2025 The LibreMobileOS Foundation
+ * SPDX-FileCopyrightText: 2024-2026 The LibreMobileOS Foundation
  * SPDX-License-Identifier: Apache-2.0
  */
 package com.libremobileos.clock
 
 import android.content.Context
-import android.content.res.Resources
 import android.graphics.Color
-import android.graphics.Rect
 import android.icu.text.NumberFormat
+import android.icu.util.TimeZone as IcuTimeZone
 import android.util.TypedValue
-import android.view.LayoutInflater
-import androidx.annotation.VisibleForTesting
+import com.android.systemui.customization.clocks.view.DefaultClockFaceLayout
 import com.android.systemui.log.core.MessageBuffer
-import com.android.systemui.plugins.clocks.AlarmData
-import com.android.systemui.plugins.clocks.ClockAnimations
-import com.android.systemui.plugins.clocks.ClockAxisStyle
-import com.android.systemui.plugins.clocks.ClockConfig
-import com.android.systemui.plugins.clocks.ClockController
-import com.android.systemui.plugins.clocks.ClockEventListener
-import com.android.systemui.plugins.clocks.ClockEvents
-import com.android.systemui.plugins.clocks.ClockFaceConfig
-import com.android.systemui.plugins.clocks.ClockFaceController
-import com.android.systemui.plugins.clocks.ClockFaceEvents
-import com.android.systemui.plugins.clocks.ClockMessageBuffers
-import com.android.systemui.plugins.clocks.ClockSettings
-import com.android.systemui.plugins.clocks.DefaultClockFaceLayout
-import com.android.systemui.plugins.clocks.ThemeConfig
-import com.android.systemui.plugins.clocks.WeatherData
-import com.android.systemui.plugins.clocks.ZenData
+import com.android.systemui.plugins.keyguard.VRect
+import com.android.systemui.plugins.keyguard.data.model.AlarmData
+import com.android.systemui.plugins.keyguard.data.model.WeatherData
+import com.android.systemui.plugins.keyguard.data.model.ZenData
+import com.android.systemui.plugins.keyguard.ui.clocks.ClockAnimations
+import com.android.systemui.plugins.keyguard.ui.clocks.ClockAxisStyle
+import com.android.systemui.plugins.keyguard.ui.clocks.ClockConfig
+import com.android.systemui.plugins.keyguard.ui.clocks.ClockController
+import com.android.systemui.plugins.keyguard.ui.clocks.ClockEventListeners
+import com.android.systemui.plugins.keyguard.ui.clocks.ClockEvents
+import com.android.systemui.plugins.keyguard.ui.clocks.ClockFaceConfig
+import com.android.systemui.plugins.keyguard.ui.clocks.ClockFaceController
+import com.android.systemui.plugins.keyguard.ui.clocks.ClockFaceEvents
+import com.android.systemui.plugins.keyguard.ui.clocks.ClockMessageBuffers
+import com.android.systemui.plugins.keyguard.ui.clocks.ClockPositionAnimationArgs
+import com.android.systemui.plugins.keyguard.ui.clocks.ClockSettings
+import com.android.systemui.plugins.keyguard.ui.clocks.ThemeConfig
+import com.android.systemui.plugins.keyguard.ui.clocks.TimeFormatKind
 import java.io.PrintWriter
-import java.lang.IllegalStateException
 import java.util.Locale
-import java.util.TimeZone
 
 /**
  * Controls the default clock visuals.
@@ -43,109 +41,96 @@ import java.util.TimeZone
  */
 class LMOClockController(
     private val clockId: String,
-    private val ctx: Context,
-    private val sysuiCtx: Context,
-    private val layoutInflater: LayoutInflater,
-    private val resources: Resources,
-    private val sysuiResources: Resources,
+    private val hostCtx: Context,
+    private val pluginCtx: Context,
     private val settings: ClockSettings?,
     messageBuffers: ClockMessageBuffers? = null,
 ) : ClockController {
     override val smallClock: DefaultClockFaceController
-    override val largeClock: LargeClockFaceController
+    override val largeClock: DefaultClockFaceController
     private val clocks: List<AnimatableClockView>
+
+    private val resources = pluginCtx.resources
 
     private val burmeseNf = NumberFormat.getInstance(Locale.forLanguageTag("my"))
     private val burmeseNumerals = burmeseNf.format(FORMAT_NUMBER.toLong())
     private val burmeseLineSpacing =
         resources.getFloat(R.dimen.keyguard_clock_line_spacing_scale_burmese)
     private val defaultLineSpacing by lazy {
-        resources.getFloat(AnimatableClockView.getLineSpaceByClockId(clockId))
+        resources.getFloat(LMOClockCatalog.lineSpacingRes(clockId))
     }
+
+    override val eventListeners = ClockEventListeners()
 
     override val events: DefaultClockEvents
     override val config: ClockConfig by lazy {
         ClockConfig(
             clockId,
-            getClockName(),
-            getClockDescription(),
+            pluginCtx.getString(LMOClockCatalog.nameRes(clockId)),
+            pluginCtx.getString(LMOClockCatalog.descriptionRes(clockId)),
         )
     }
 
     init {
-        // val parent = FrameLayout(ctx)
         smallClock =
             DefaultClockFaceController(
-                // layoutInflater.inflate(R.layout.lmo_clock_small, parent, false)
-                //       as AnimatableClockView,
-                AnimatableClockView.getSmallClockView(ctx, clockId),
+                AnimatableClockView.getSmallClockView(pluginCtx, clockId),
                 settings?.seedColor,
                 messageBuffers?.smallClockMessageBuffer,
             )
         largeClock =
-            LargeClockFaceController(
-                // layoutInflater.inflate(R.layout.lmo_clock_large, parent, false)
-                //        as AnimatableClockView,
-                AnimatableClockView.getLargeClockView(ctx, clockId),
+            DefaultClockFaceController(
+                AnimatableClockView.getLargeClockView(pluginCtx, clockId),
                 settings?.seedColor,
                 messageBuffers?.largeClockMessageBuffer,
             )
         clocks = listOf(smallClock.view, largeClock.view)
 
         smallClock.animations = DefaultClockAnimations(smallClock.view, 0f, 0f)
-        largeClock.animations = LargeClockAnimations(largeClock.view, 0f, 0f)
+        largeClock.animations = DefaultClockAnimations(largeClock.view, 0f, 0f)
 
         events = DefaultClockEvents()
         events.onLocaleChanged(Locale.getDefault())
     }
 
-    override fun initialize(
-        isDarkTheme: Boolean,
-        dozeFraction: Float,
-        foldFraction: Float,
-        clockListener: ClockEventListener?,
-    ) {
-        clocks.forEach { it.configureBurnInProtectionDp(horizontalDp = 32f, verticalDp = 64f) }
-
-        largeClock.animations = LargeClockAnimations(largeClock.view, dozeFraction, foldFraction)
+    override fun initialize(isDarkTheme: Boolean, dozeFraction: Float, foldFraction: Float) {
+        largeClock.animations = DefaultClockAnimations(largeClock.view, dozeFraction, foldFraction)
         smallClock.animations = DefaultClockAnimations(smallClock.view, dozeFraction, foldFraction)
 
-        largeClock.recomputePadding(null)
+        events.onTimeZoneChanged(IcuTimeZone.getDefault())
 
-        val initiallyDozing = dozeFraction > 0.5f
-        smallClock.view.setDozeState(initiallyDozing)
-        largeClock.view.setDozeState(initiallyDozing)
+        smallClock.run {
+            events.onThemeChanged(theme.copy(isDarkTheme = isDarkTheme))
+            animations.doze(dozeFraction)
+            animations.fold(foldFraction)
+            events.onTimeTick()
+        }
 
-        largeClock.events.onThemeChanged(largeClock.theme.copy(isDarkTheme = isDarkTheme))
-        smallClock.events.onThemeChanged(smallClock.theme.copy(isDarkTheme = isDarkTheme))
-        events.onTimeZoneChanged(TimeZone.getDefault())
-
-        smallClock.events.onTimeTick()
-        largeClock.events.onTimeTick()
+        largeClock.run {
+            events.onThemeChanged(theme.copy(isDarkTheme = isDarkTheme))
+            animations.doze(dozeFraction)
+            animations.fold(foldFraction)
+            events.onTimeTick()
+        }
     }
 
-    open inner class DefaultClockFaceController(
+    inner class DefaultClockFaceController(
         override val view: AnimatableClockView,
         seedColor: Int?,
         messageBuffer: MessageBuffer?,
     ) : ClockFaceController {
         // MAGENTA is a placeholder, and will be assigned correctly in initialize
         private var currentColor = seedColor ?: Color.MAGENTA
-        protected var targetRegion: Rect? = null
 
         override val config = ClockFaceConfig()
         override var theme = ThemeConfig(true, seedColor)
-        override val layout =
-            DefaultClockFaceLayout(view).apply {
-                views[0].id =
-                    sysuiResources.getIdentifier("lockscreen_clock_view", "id", sysuiCtx.packageName)
-            }
+        override val layout = DefaultClockFaceLayout(view)
 
         override lateinit var animations: DefaultClockAnimations
             internal set
 
         init {
-            view.setColors(DOZE_COLOR, currentColor)
+            view.setColors(theme.getAodColor(hostCtx), currentColor)
             messageBuffer?.let { view.messageBuffer = it }
         }
 
@@ -156,70 +141,37 @@ class LMOClockController(
                 override fun onThemeChanged(theme: ThemeConfig) {
                     this@DefaultClockFaceController.theme = theme
 
-                    val color = theme.getDefaultColor(sysuiCtx)
-                    if (currentColor == color) {
-                        return
-                    }
-
+                    val color = theme.getDefaultColor(hostCtx)
+                    val colorChanged = currentColor != color
                     currentColor = color
-                    view.setColors(DOZE_COLOR, color)
-                    if (!animations.dozeState.isActive) {
+                    view.setColors(theme.getAodColor(hostCtx), color)
+                    if (colorChanged && !animations.dozeState.isActive) {
                         view.animateColorChange()
                     }
                 }
 
-                override fun onTargetRegionChanged(targetRegion: Rect?) {
-                    this@DefaultClockFaceController.targetRegion = targetRegion
-                    recomputePadding(targetRegion)
-                }
+                override fun onTargetRegionChanged(targetRegion: VRect) {}
 
                 override fun onFontSettingChanged(fontSizePx: Float) {
                     view.setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSizePx)
-                    recomputePadding(targetRegion)
                 }
 
                 override fun onSecondaryDisplayChanged(onSecondaryDisplay: Boolean) {}
             }
-
-        open fun recomputePadding(targetRegion: Rect?) {}
-    }
-
-    inner class LargeClockFaceController(
-        view: AnimatableClockView,
-        seedColor: Int?,
-        messageBuffer: MessageBuffer?,
-    ) : DefaultClockFaceController(view, seedColor, messageBuffer) {
-        override val layout =
-            DefaultClockFaceLayout(view).apply {
-                views[0].id =
-                    sysuiResources.getIdentifier("lockscreen_clock_view_large", "id", sysuiCtx.packageName)
-            }
-        override val config = ClockFaceConfig(hasCustomPositionUpdatedAnimation = true)
-
-        init {
-            view.hasCustomPositionUpdatedAnimation = true
-        }
-
-        override fun recomputePadding(targetRegion: Rect?) {}
-
-        /** See documentation at [AnimatableClockView.offsetGlyphsForStepClockAnimation]. */
-        fun offsetGlyphsForStepClockAnimation(fromLeft: Int, direction: Int, fraction: Float) {
-            view.offsetGlyphsForStepClockAnimation(fromLeft, direction, fraction)
-        }
-
-        fun offsetGlyphsForStepClockAnimation(distance: Float, fraction: Float) {
-            view.offsetGlyphsForStepClockAnimation(distance, fraction)
-        }
     }
 
     inner class DefaultClockEvents : ClockEvents {
-        override var isReactiveTouchInteractionEnabled: Boolean = false
+        private var formatKind = TimeFormatKind.getFromContext(hostCtx)
 
-        override fun onTimeFormatChanged(is24Hr: Boolean) =
-            clocks.forEach { it.refreshFormat(is24Hr) }
+        override fun onTimeFormatChanged(formatKind: TimeFormatKind) {
+            this.formatKind = formatKind
+            clocks.forEach { it.refreshFormat(formatKind == TimeFormatKind.FULL_DAY) }
+        }
 
-        override fun onTimeZoneChanged(timeZone: TimeZone) =
-            clocks.forEach { it.onTimeZoneChanged(timeZone) }
+        override fun onTimeZoneChanged(timeZone: IcuTimeZone) =
+            clocks.forEach {
+                it.onTimeZoneChanged(java.util.TimeZone.getTimeZone(timeZone.getID()))
+            }
 
         override fun onLocaleChanged(locale: Locale) {
             val nf = NumberFormat.getInstance(locale)
@@ -229,7 +181,7 @@ class LMOClockController(
                 clocks.forEach { it.setLineSpacingScale(defaultLineSpacing) }
             }
 
-            clocks.forEach { it.refreshFormat() }
+            clocks.forEach { it.refreshFormat(formatKind == TimeFormatKind.FULL_DAY) }
         }
 
         override fun onWeatherDataChanged(data: WeatherData) {}
@@ -239,7 +191,7 @@ class LMOClockController(
         override fun onZenDataChanged(data: ZenData) {}
     }
 
-    open inner class DefaultClockAnimations(
+    inner class DefaultClockAnimations(
         val view: AnimatableClockView,
         dozeFraction: Float,
         foldFraction: Float,
@@ -252,8 +204,6 @@ class LMOClockController(
                 view.animateFoldAppear(false)
             } else {
                 view.animateDoze(dozeState.isActive, false)
-                smallClock.view.setDozeState(false)
-                largeClock.view.setDozeState(false)
             }
         }
 
@@ -275,38 +225,19 @@ class LMOClockController(
         override fun doze(fraction: Float) {
             val (hasChanged, hasJumped) = dozeState.update(fraction)
             if (hasChanged) {
-                smallClock.view.setDozeState(dozeState.isActive)
-                largeClock.view.setDozeState(dozeState.isActive)
                 view.animateDoze(dozeState.isActive, !hasJumped)
             }
         }
 
         override fun onPickerCarouselSwiping(swipingFraction: Float) {
-            val baseY = 0.5f * view.bottom * (1 - swipingFraction)
-            view.setBaseTranslation(0f, baseY)
+            view.translationY = 0.5f * view.bottom * (1 - swipingFraction)
         }
 
-        override fun onPositionUpdated(fromLeft: Int, direction: Int, fraction: Float) {}
-
-        override fun onPositionUpdated(distance: Float, fraction: Float) {}
+        override fun onPositionAnimated(anim: ClockPositionAnimationArgs) {}
 
         override fun onFidgetTap(x: Float, y: Float) {}
 
         override fun onFontAxesChanged(style: ClockAxisStyle) {}
-    }
-
-    inner class LargeClockAnimations(
-        view: AnimatableClockView,
-        dozeFraction: Float,
-        foldFraction: Float,
-    ) : DefaultClockAnimations(view, dozeFraction, foldFraction) {
-        override fun onPositionUpdated(fromLeft: Int, direction: Int, fraction: Float) {
-            largeClock.offsetGlyphsForStepClockAnimation(fromLeft, direction, fraction)
-        }
-
-        override fun onPositionUpdated(distance: Float, fraction: Float) {
-            largeClock.offsetGlyphsForStepClockAnimation(distance, fraction)
-        }
     }
 
     class AnimationState(var fraction: Float) {
@@ -333,46 +264,7 @@ class LMOClockController(
         largeClock.view.dump(pw)
     }
 
-    private fun getClockName(): String {
-        return when(clockId) {
-            ALBERT_SANS_CLOCK_ID -> ctx.getString(R.string.clock_albert_sans_name)
-            BLAKA_CLOCK_ID -> ctx.getString(R.string.clock_blaka_name)
-            MYSTERY_QUEST_CLOCK_ID -> ctx.getString(R.string.clock_mystery_quest_name)
-            RIDGE_CLOCK_ID -> ctx.getString(R.string.clock_ridge_name)
-            BEAUTY_CLOCK_ID -> ctx.getString(R.string.clock_beauty_name)
-            SFPRO_CLOCK_ID -> ctx.getString(R.string.clock_sfpro_name)
-            ACCURATIST_CLOCK_ID -> ctx.getString(R.string.clock_accuratist_name)
-            NOTHINGDOT_CLOCK_ID -> ctx.getString(R.string.clock_nothingdot_name)
-            ASIMOVIAN_CLOCK_ID -> ctx.getString(R.string.clock_asimovian_name)
-            CABINSKETCH_CLOCK_ID -> ctx.getString(R.string.clock_cabinsketch_name)
-            INDIEFLOWER_CLOCK_ID -> ctx.getString(R.string.clock_indieflower_name)
-            SPECIALELITE_CLOCK_ID -> ctx.getString(R.string.clock_specialelite_name)
-            DEADJIM_CLOCK_ID -> ctx.getString(R.string.clock_deadjim_name)
-            else -> ""
-        }
-    }
-
-    private fun getClockDescription(): String {
-        return when(clockId) {
-            ALBERT_SANS_CLOCK_ID -> ctx.getString(R.string.clock_albert_sans_description)
-            BLAKA_CLOCK_ID -> ctx.getString(R.string.clock_blaka_description)
-            MYSTERY_QUEST_CLOCK_ID -> ctx.getString(R.string.clock_mystery_quest_description)
-            RIDGE_CLOCK_ID -> ctx.getString(R.string.clock_ridge_description)
-            BEAUTY_CLOCK_ID -> ctx.getString(R.string.clock_beauty_description)
-            SFPRO_CLOCK_ID -> ctx.getString(R.string.clock_sfpro_description)
-            ACCURATIST_CLOCK_ID -> ctx.getString(R.string.clock_accuratist_description)
-            NOTHINGDOT_CLOCK_ID -> ctx.getString(R.string.clock_nothingdot_description)
-            ASIMOVIAN_CLOCK_ID -> ctx.getString(R.string.clock_asimovian_description)
-            CABINSKETCH_CLOCK_ID -> ctx.getString(R.string.clock_cabinsketch_description)
-            INDIEFLOWER_CLOCK_ID -> ctx.getString(R.string.clock_indieflower_description)
-            SPECIALELITE_CLOCK_ID -> ctx.getString(R.string.clock_specialelite_description)
-            DEADJIM_CLOCK_ID -> ctx.getString(R.string.clock_deadjim_description)
-            else -> ""
-        }
-    }
-
     companion object {
-        @VisibleForTesting const val DOZE_COLOR = Color.WHITE
         private const val FORMAT_NUMBER = 1234567890
     }
 }
