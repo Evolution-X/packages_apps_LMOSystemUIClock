@@ -223,11 +223,27 @@ constructor(
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         logger.onMeasure(VMeasurePoint.fromSpecs(widthMeasureSpec, heightMeasureSpec))
 
-        if (!isSingleLineInternal && View.MeasureSpec.getMode(heightMeasureSpec) == EXACTLY) {
-            // Call straight into TextView.setTextSize to avoid setting lastUnconstrainedTextSize
-            val size =
-                min(lastUnconstrainedTextSize, View.MeasureSpec.getSize(heightMeasureSpec) / 2F)
-            super.setTextSize(COMPLEX_UNIT_PX, size)
+        if (
+            !isSingleLineInternal &&
+                View.MeasureSpec.getMode(heightMeasureSpec) == EXACTLY &&
+                textSize > 0f &&
+                lineSpacingScale > 0f
+        ) {
+            // Fit two lines using the same multiplier that Layout applies. A plain height / 2
+            // cap overflows when the font's line height or line spacing is greater than 1.
+            val fontMetrics = paint.fontMetrics
+            val lineHeightRatio = (fontMetrics.descent - fontMetrics.ascent) / textSize
+            val totalLineHeightRatio = 2f * lineSpacingScale * lineHeightRatio
+            if (totalLineHeightRatio > 0f) {
+                // Call straight into TextView.setTextSize to avoid setting
+                // lastUnconstrainedTextSize.
+                val size =
+                    min(
+                        lastUnconstrainedTextSize,
+                        View.MeasureSpec.getSize(heightMeasureSpec) / totalLineHeightRatio,
+                    )
+                super.setTextSize(COMPLEX_UNIT_PX, size)
+            }
         }
 
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
@@ -533,6 +549,7 @@ constructor(
                 gravity = Gravity.START
                 textAlignment = TEXT_ALIGNMENT_CENTER
                 textSize = context.resources.getDimension(R.dimen.small_clock_text_size)
+                lastUnconstrainedTextSize = textSize
                 typeface = ResourcesCompat.getFont(context, LMOClockCatalog.fontRes(clockId))
                 isElegantTextHeight = false
                 fontFeatureSettings = "pnum"
@@ -556,6 +573,7 @@ constructor(
                 gravity = Gravity.CENTER_HORIZONTAL
                 textAlignment = TEXT_ALIGNMENT_CENTER
                 textSize = context.resources.getDimension(R.dimen.large_clock_text_size)
+                lastUnconstrainedTextSize = textSize
                 typeface = ResourcesCompat.getFont(context, LMOClockCatalog.fontRes(clockId))
                 includeFontPadding = false
                 fontFeatureSettings = "tnum"

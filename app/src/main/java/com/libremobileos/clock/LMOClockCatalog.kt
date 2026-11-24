@@ -108,10 +108,27 @@ internal object LMOClockCatalog {
         else -> R.font.accuratist
     }
 
+    /**
+     * Per-font line spacing multipliers, tuned to leave a consistent visual gap between the hour
+     * and minute lines of the large clock.
+     */
     fun lineSpacingRes(clockId: String): Int = when (clockId) {
+        ALBERT_SANS_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_albertsans
         BLAKA_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_blaka
+        MYSTERY_QUEST_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_mysteryquest
+        RIDGE_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_ridge
+        BEAUTY_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_beauty
         SFPRO_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_sfpro
+        ACCURATIST_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_accuratist
         NOTHINGDOT_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_nothingdot
+        ASIMOVIAN_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_asimovian
+        CABINSKETCH_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_cabinsketch
+        INDIEFLOWER_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_indieflower
+        SPECIALELITE_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_specialelite
+        DEADJIM_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_deadjim
+        BUNGEE_OUTLINE_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_bungeeoutline
+        RUBIK_GLITCH_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikglitch
+        RUBIK_WET_PAINT_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikwetpaint
         else -> R.dimen.keyguard_clock_line_spacing_scale
     }
 }
