@@ -17,24 +17,34 @@
     <!-- Per-font multipliers tuned for a consistent gap between the hour and minute lines -->
     <!-- Manrope -->
     <item name="keyguard_clock_line_spacing_scale_manrope" type="dimen" format="float">0.62</item>
-    <!-- Cairo -->
-    <item name="keyguard_clock_line_spacing_scale_cairo" type="dimen" format="float">0.42</item>
+    <!-- SF Pro -->
+    <item name="keyguard_clock_line_spacing_scale_sfpro" type="dimen" format="float">0.70</item>
     <!-- Oxanium -->
     <item name="keyguard_clock_line_spacing_scale_oxanium" type="dimen" format="float">0.79</item>
     <!-- Bodoni Moda -->
     <item name="keyguard_clock_line_spacing_scale_bodonimoda" type="dimen" format="float">0.60</item>
-    <!-- SF Pro -->
-    <item name="keyguard_clock_line_spacing_scale_sfpro" type="dimen" format="float">0.70</item>
-    <!-- IBM Plex Sans -->
-    <item name="keyguard_clock_line_spacing_scale_ibmplexsans" type="dimen" format="float">0.63</item>
     <!-- Doto -->
     <item name="keyguard_clock_line_spacing_scale_doto" type="dimen" format="float">0.66</item>
-    <!-- Exo 2 -->
-    <item name="keyguard_clock_line_spacing_scale_exo2" type="dimen" format="float">0.68</item>
     <!-- Caveat -->
     <item name="keyguard_clock_line_spacing_scale_caveat" type="dimen" format="float">0.56</item>
     <!-- Courier Prime -->
     <item name="keyguard_clock_line_spacing_scale_courierprime" type="dimen" format="float">0.63</item>
+    <!-- Rubik Doodle Shadow -->
+    <item name="keyguard_clock_line_spacing_scale_rubikdoodleshadow" type="dimen" format="float">0.74</item>
+    <!-- Rubik Beastly -->
+    <item name="keyguard_clock_line_spacing_scale_rubikbeastly" type="dimen" format="float">0.97</item>
+    <!-- Rubik Scribble -->
+    <item name="keyguard_clock_line_spacing_scale_rubikscribble" type="dimen" format="float">0.73</item>
+    <!-- Rubik Broken Fax -->
+    <item name="keyguard_clock_line_spacing_scale_rubikbrokenfax" type="dimen" format="float">0.69</item>
+    <!-- Rubik Marker Hatch -->
+    <item name="keyguard_clock_line_spacing_scale_rubikmarkerhatch" type="dimen" format="float">0.71</item>
+    <!-- Rubik Gemstones -->
+    <item name="keyguard_clock_line_spacing_scale_rubikgemstones" type="dimen" format="float">0.71</item>
+    <!-- Major Mono Display -->
+    <item name="keyguard_clock_line_spacing_scale_majormonodisplay" type="dimen" format="float">0.83</item>
+    <!-- Foldit -->
+    <item name="keyguard_clock_line_spacing_scale_foldit" type="dimen" format="float">0.66</item>
     <!-- Rubik Glitch -->
     <item name="keyguard_clock_line_spacing_scale_rubikglitch" type="dimen" format="float">0.70</item>
     <!-- Rubik Wet Paint -->

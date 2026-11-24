@@ -12,9 +12,9 @@
     <string name="clock_manrope_name">Manrope</string>
     <string name="clock_manrope_description">Geometric rounded sans-serif</string>
 
-    <!-- Cairo Clock -->
-    <string name="clock_cairo_name">Cairo</string>
-    <string name="clock_cairo_description">Modern geometric sans-serif</string>
+    <!-- SF Pro Clock -->
+    <string name="clock_sfpro_name">SF Pro Rounded</string>
+    <string name="clock_sfpro_description">Modern rounded sans-serif with clean aesthetics</string>
 
     <!-- Oxanium Clock -->
     <string name="clock_oxanium_name">Oxanium</string>
@@ -24,21 +24,9 @@
     <string name="clock_bodonimoda_name">Bodoni Moda</string>
     <string name="clock_bodonimoda_description">High-contrast serif display</string>
 
-    <!-- SF Pro Clock -->
-    <string name="clock_sfpro_name">SF Pro Rounded</string>
-    <string name="clock_sfpro_description">Modern rounded sans-serif with clean aesthetics</string>
-
-    <!-- IBM Plex Sans Clock -->
-    <string name="clock_ibmplexsans_name">IBM Plex Sans</string>
-    <string name="clock_ibmplexsans_description">Technical humanist sans-serif</string>
-
     <!-- Doto Clock -->
     <string name="clock_doto_name">Doto</string>
     <string name="clock_doto_description">Dot-matrix display</string>
-
-    <!-- Exo 2 Clock -->
-    <string name="clock_exo2_name">Exo 2</string>
-    <string name="clock_exo2_description">Futuristic geometric sans-serif</string>
 
     <!-- Caveat Clock -->
     <string name="clock_caveat_name">Caveat</string>
@@ -47,6 +35,38 @@
     <!-- Courier Prime Clock -->
     <string name="clock_courierprime_name">Courier Prime</string>
     <string name="clock_courierprime_description">Typewriter monospace</string>
+
+    <!-- Rubik Doodle Shadow Clock -->
+    <string name="clock_rubik_doodle_shadow_name">Rubik Doodle Shadow</string>
+    <string name="clock_rubik_doodle_shadow_description">Outlined doodle with shadow</string>
+
+    <!-- Rubik Beastly Clock -->
+    <string name="clock_rubik_beastly_name">Rubik Beastly</string>
+    <string name="clock_rubik_beastly_description">Spiky horror display</string>
+
+    <!-- Rubik Scribble Clock -->
+    <string name="clock_rubik_scribble_name">Rubik Scribble</string>
+    <string name="clock_rubik_scribble_description">Sketchy scribble outline</string>
+
+    <!-- Rubik Broken Fax Clock -->
+    <string name="clock_rubik_broken_fax_name">Rubik Broken Fax</string>
+    <string name="clock_rubik_broken_fax_description">Glitchy fax texture</string>
+
+    <!-- Rubik Marker Hatch Clock -->
+    <string name="clock_rubik_marker_hatch_name">Rubik Marker Hatch</string>
+    <string name="clock_rubik_marker_hatch_description">Bold hatch texture</string>
+
+    <!-- Rubik Gemstones Clock -->
+    <string name="clock_rubik_gemstones_name">Rubik Gemstones</string>
+    <string name="clock_rubik_gemstones_description">Gemstone texture</string>
+
+    <!-- Major Mono Display Clock -->
+    <string name="clock_majormonodisplay_name">Major Mono Display</string>
+    <string name="clock_majormonodisplay_description">Geometric monospaced display</string>
+
+    <!-- Foldit Clock -->
+    <string name="clock_foldit_name">Foldit</string>
+    <string name="clock_foldit_description">Folded ribbon display</string>
 
     <!-- Rubik Glitch Clock -->
     <string name="clock_rubik_glitch_name">Rubik Glitch</string>
