@@ -48,10 +48,6 @@
     <string name="clock_rubik_scribble_name">Rubik Scribble</string>
     <string name="clock_rubik_scribble_description">Sketchy scribble outline</string>
 
-    <!-- Rubik Broken Fax Clock -->
-    <string name="clock_rubik_broken_fax_name">Rubik Broken Fax</string>
-    <string name="clock_rubik_broken_fax_description">Glitchy fax texture</string>
-
     <!-- Rubik Marker Hatch Clock -->
     <string name="clock_rubik_marker_hatch_name">Rubik Marker Hatch</string>
     <string name="clock_rubik_marker_hatch_description">Bold hatch texture</string>

@@ -16,7 +16,6 @@ const val COURIER_PRIME_CLOCK_ID = "SpecialEliteClock"
 const val RUBIK_DOODLE_SHADOW_CLOCK_ID = "BungeeOutlineClock"
 const val RUBIK_BEASTLY_CLOCK_ID = "MysteryQuestClock"
 const val RUBIK_SCRIBBLE_CLOCK_ID = "CabinSketchClock"
-const val RUBIK_BROKEN_FAX_CLOCK_ID = "DeadJimClock"
 const val RUBIK_MARKER_HATCH_CLOCK_ID = "BlakaClock"
 const val RUBIK_GEMSTONES_CLOCK_ID = "AccuratistClock"
 const val MAJOR_MONO_DISPLAY_CLOCK_ID = "AsimovianClock"
@@ -37,7 +36,6 @@ val LMO_CLOCKS = listOf(
     RUBIK_DOODLE_SHADOW_CLOCK_ID,
     RUBIK_BEASTLY_CLOCK_ID,
     RUBIK_SCRIBBLE_CLOCK_ID,
-    RUBIK_BROKEN_FAX_CLOCK_ID,
     RUBIK_MARKER_HATCH_CLOCK_ID,
     RUBIK_GEMSTONES_CLOCK_ID,
     MAJOR_MONO_DISPLAY_CLOCK_ID,
@@ -76,7 +74,6 @@ internal object LMOClockCatalog {
         RUBIK_DOODLE_SHADOW_CLOCK_ID -> R.string.clock_rubik_doodle_shadow_name
         RUBIK_BEASTLY_CLOCK_ID -> R.string.clock_rubik_beastly_name
         RUBIK_SCRIBBLE_CLOCK_ID -> R.string.clock_rubik_scribble_name
-        RUBIK_BROKEN_FAX_CLOCK_ID -> R.string.clock_rubik_broken_fax_name
         RUBIK_MARKER_HATCH_CLOCK_ID -> R.string.clock_rubik_marker_hatch_name
         RUBIK_GEMSTONES_CLOCK_ID -> R.string.clock_rubik_gemstones_name
         MAJOR_MONO_DISPLAY_CLOCK_ID -> R.string.clock_majormonodisplay_name
@@ -97,7 +94,6 @@ internal object LMOClockCatalog {
         RUBIK_DOODLE_SHADOW_CLOCK_ID -> R.string.clock_rubik_doodle_shadow_description
         RUBIK_BEASTLY_CLOCK_ID -> R.string.clock_rubik_beastly_description
         RUBIK_SCRIBBLE_CLOCK_ID -> R.string.clock_rubik_scribble_description
-        RUBIK_BROKEN_FAX_CLOCK_ID -> R.string.clock_rubik_broken_fax_description
         RUBIK_MARKER_HATCH_CLOCK_ID -> R.string.clock_rubik_marker_hatch_description
         RUBIK_GEMSTONES_CLOCK_ID -> R.string.clock_rubik_gemstones_description
         MAJOR_MONO_DISPLAY_CLOCK_ID -> R.string.clock_majormonodisplay_description
@@ -118,7 +114,6 @@ internal object LMOClockCatalog {
         RUBIK_DOODLE_SHADOW_CLOCK_ID -> R.font.rubikdoodleshadow
         RUBIK_BEASTLY_CLOCK_ID -> R.font.rubikbeastly
         RUBIK_SCRIBBLE_CLOCK_ID -> R.font.rubikscribble
-        RUBIK_BROKEN_FAX_CLOCK_ID -> R.font.rubikbrokenfax
         RUBIK_MARKER_HATCH_CLOCK_ID -> R.font.rubikmarkerhatch
         RUBIK_GEMSTONES_CLOCK_ID -> R.font.rubikgemstones
         MAJOR_MONO_DISPLAY_CLOCK_ID -> R.font.majormonodisplay
@@ -144,7 +139,6 @@ internal object LMOClockCatalog {
             R.dimen.keyguard_clock_line_spacing_scale_rubikdoodleshadow
         RUBIK_BEASTLY_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikbeastly
         RUBIK_SCRIBBLE_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikscribble
-        RUBIK_BROKEN_FAX_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikbrokenfax
         RUBIK_MARKER_HATCH_CLOCK_ID ->
             R.dimen.keyguard_clock_line_spacing_scale_rubikmarkerhatch
         RUBIK_GEMSTONES_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikgemstones
@@ -168,7 +162,6 @@ internal object LMOClockCatalog {
         FOLDIT_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.028f)
         DOTO_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         RUBIK_BEASTLY_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.028f)
-        RUBIK_BROKEN_FAX_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         RUBIK_GLITCH_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         RUBIK_WET_PAINT_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         RUBIK_MARKER_HATCH_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
