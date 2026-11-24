@@ -18,6 +18,9 @@ const val CABINSKETCH_CLOCK_ID = "CabinSketchClock"
 const val INDIEFLOWER_CLOCK_ID = "IndieFlowerClock"
 const val SPECIALELITE_CLOCK_ID = "SpecialEliteClock"
 const val DEADJIM_CLOCK_ID = "DeadJimClock"
+const val BUNGEE_OUTLINE_CLOCK_ID = "BungeeOutlineClock"
+const val RUBIK_GLITCH_CLOCK_ID = "RubikGlitchClock"
+const val RUBIK_WET_PAINT_CLOCK_ID = "RubikWetPaintClock"
 
 val LMO_CLOCKS = listOf(
     ALBERT_SANS_CLOCK_ID,
@@ -33,6 +36,9 @@ val LMO_CLOCKS = listOf(
     INDIEFLOWER_CLOCK_ID,
     SPECIALELITE_CLOCK_ID,
     DEADJIM_CLOCK_ID,
+    BUNGEE_OUTLINE_CLOCK_ID,
+    RUBIK_GLITCH_CLOCK_ID,
+    RUBIK_WET_PAINT_CLOCK_ID,
 )
 
 /**
@@ -56,6 +62,9 @@ internal object LMOClockCatalog {
         INDIEFLOWER_CLOCK_ID -> R.string.clock_indieflower_name
         SPECIALELITE_CLOCK_ID -> R.string.clock_specialelite_name
         DEADJIM_CLOCK_ID -> R.string.clock_deadjim_name
+        BUNGEE_OUTLINE_CLOCK_ID -> R.string.clock_bungee_outline_name
+        RUBIK_GLITCH_CLOCK_ID -> R.string.clock_rubik_glitch_name
+        RUBIK_WET_PAINT_CLOCK_ID -> R.string.clock_rubik_wet_paint_name
         else -> R.string.app_name
     }
 
@@ -73,6 +82,9 @@ internal object LMOClockCatalog {
         INDIEFLOWER_CLOCK_ID -> R.string.clock_indieflower_description
         SPECIALELITE_CLOCK_ID -> R.string.clock_specialelite_description
         DEADJIM_CLOCK_ID -> R.string.clock_deadjim_description
+        BUNGEE_OUTLINE_CLOCK_ID -> R.string.clock_bungee_outline_description
+        RUBIK_GLITCH_CLOCK_ID -> R.string.clock_rubik_glitch_description
+        RUBIK_WET_PAINT_CLOCK_ID -> R.string.clock_rubik_wet_paint_description
         else -> R.string.clock_albert_sans_description
     }
 
@@ -90,6 +102,9 @@ internal object LMOClockCatalog {
         INDIEFLOWER_CLOCK_ID -> R.font.indieflower
         SPECIALELITE_CLOCK_ID -> R.font.specialelite
         DEADJIM_CLOCK_ID -> R.font.deadjim
+        BUNGEE_OUTLINE_CLOCK_ID -> R.font.bungeeoutline
+        RUBIK_GLITCH_CLOCK_ID -> R.font.rubikglitch
+        RUBIK_WET_PAINT_CLOCK_ID -> R.font.rubikwetpaint
         else -> R.font.accuratist
     }
 
