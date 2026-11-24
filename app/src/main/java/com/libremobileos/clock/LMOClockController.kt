@@ -85,6 +85,8 @@ class LMOClockController(
                 messageBuffers?.largeClockMessageBuffer,
             )
         clocks = listOf(smallClock.view, largeClock.view)
+        val aodStyle = LMOClockCatalog.aodStyle(clockId)
+        clocks.forEach { it.configureAodStyle(aodStyle) }
 
         smallClock.animations = DefaultClockAnimations(smallClock.view, 0f, 0f)
         largeClock.animations = DefaultClockAnimations(largeClock.view, 0f, 0f)
@@ -200,6 +202,7 @@ class LMOClockController(
         private val foldState = AnimationState(foldFraction)
 
         init {
+            view.setAodFraction(dozeState.fraction)
             if (foldState.isActive) {
                 view.animateFoldAppear(false)
             } else {
@@ -224,6 +227,7 @@ class LMOClockController(
 
         override fun doze(fraction: Float) {
             val (hasChanged, hasJumped) = dozeState.update(fraction)
+            view.setAodFraction(dozeState.fraction)
             if (hasChanged) {
                 view.animateDoze(dozeState.isActive, !hasJumped)
             }

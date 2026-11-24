@@ -46,6 +46,18 @@ val LMO_CLOCKS = listOf(
     RUBIK_WET_PAINT_CLOCK_ID,
 )
 
+/** How a clock face is drawn while the screen is in AOD. */
+enum class AodMode {
+    OUTLINE,
+    FILLED,
+}
+
+/** AOD rendering policy for a clock face. */
+data class AodStyle(
+    val mode: AodMode,
+    val outlineWidthFactor: Float = 0.025f,
+)
+
 /**
  * Central mapping between a clock id and the plugin resources used to render it.
  *
@@ -142,5 +154,28 @@ internal object LMOClockCatalog {
         RUBIK_GLITCH_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikglitch
         RUBIK_WET_PAINT_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikwetpaint
         else -> R.dimen.keyguard_clock_line_spacing_scale
+    }
+
+    // Thick or textured faces switch to an outline on AOD. Only genuinely thin or
+    // already-outlined faces keep their fill.
+    fun aodStyle(clockId: String): AodStyle = when (clockId) {
+        MANROPE_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        SFPRO_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        OXANIUM_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.028f)
+        BODONI_MODA_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.022f)
+        COURIER_PRIME_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.022f)
+        MAJOR_MONO_DISPLAY_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.022f)
+        FOLDIT_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.028f)
+        DOTO_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        RUBIK_BEASTLY_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.028f)
+        RUBIK_BROKEN_FAX_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        RUBIK_GLITCH_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        RUBIK_WET_PAINT_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        RUBIK_MARKER_HATCH_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        RUBIK_GEMSTONES_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        CAVEAT_CLOCK_ID,
+        RUBIK_DOODLE_SHADOW_CLOCK_ID,
+        RUBIK_SCRIBBLE_CLOCK_ID -> AodStyle(AodMode.FILLED)
+        else -> AodStyle(AodMode.FILLED)
     }
 }

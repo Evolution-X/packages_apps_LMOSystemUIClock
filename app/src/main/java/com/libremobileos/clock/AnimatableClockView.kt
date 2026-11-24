@@ -12,6 +12,8 @@ import android.annotation.IntRange
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
 import android.text.Layout
 import android.text.TextUtils
 import android.text.format.DateFormat
@@ -80,6 +82,9 @@ constructor(
     @ColorInt private var lockScreenColor = 0
 
     private var lineSpacingScale = 1f
+    private var aodFraction = 0f
+    private var aodMode = AodMode.FILLED
+    private var aodOutlineWidthFactor = 0.025f
     private var chargeAnimationDelay: Int
     private var textAnimator: TextAnimator? = null
     private var onTextAnimatorInitialized: ((TextAnimator) -> Unit)? = null
@@ -273,7 +278,7 @@ constructor(
 
         logger.onDraw("$text")
         // intentionally doesn't call super.onDraw here or else the text will be rendered twice
-        textAnimator?.draw(canvas)
+        drawClockText(canvas)
 
         if (verticalOffset != 0f) {
             canvas.restore()
@@ -303,6 +308,89 @@ constructor(
     fun setColors(@ColorInt dozingColor: Int, lockScreenColor: Int) {
         this.dozingColor = dozingColor
         this.lockScreenColor = lockScreenColor
+    }
+
+    fun configureAodStyle(style: AodStyle) {
+        aodMode = style.mode
+        aodOutlineWidthFactor = style.outlineWidthFactor
+        invalidate()
+    }
+
+    fun setAodFraction(fraction: Float) {
+        val clamped = fraction.coerceIn(0f, 1f)
+        if (aodFraction == clamped) {
+            return
+        }
+
+        aodFraction = clamped
+        invalidate()
+    }
+
+    private fun drawClockText(canvas: Canvas) {
+        val animator = textAnimator ?: return
+        if (aodMode == AodMode.OUTLINE && aodFraction > 0f) {
+            if (aodFraction < 1f) {
+                drawTextPass(canvas, animator, Paint.Style.FILL, 1f - aodFraction)
+            }
+            drawTextPass(canvas, animator, Paint.Style.STROKE, aodFraction)
+        } else {
+            drawTextPass(canvas, animator, Paint.Style.FILL, 1f)
+        }
+    }
+
+    private fun drawTextPass(
+        canvas: Canvas,
+        animator: TextAnimator,
+        style: Paint.Style,
+        opacity: Float,
+    ) {
+        if (opacity <= 0f) {
+            return
+        }
+
+        val interpolator = animator.textInterpolator
+        val basePaint = interpolator.basePaint
+        val targetPaint = interpolator.targetPaint
+        val savedBaseStyle = basePaint.style
+        val savedTargetStyle = targetPaint.style
+        val savedBaseStrokeWidth = basePaint.strokeWidth
+        val savedTargetStrokeWidth = targetPaint.strokeWidth
+        val savedBaseColor = basePaint.color
+        val savedTargetColor = targetPaint.color
+        try {
+            val strokeWidth =
+                if (style == Paint.Style.STROKE) textSize * aodOutlineWidthFactor else 0f
+            basePaint.style = style
+            targetPaint.style = style
+            basePaint.strokeWidth = strokeWidth
+            targetPaint.strokeWidth = strokeWidth
+            basePaint.color = scaleAlpha(savedBaseColor, opacity)
+            targetPaint.color = scaleAlpha(savedTargetColor, opacity)
+            if (style == Paint.Style.STROKE) {
+                basePaint.strokeJoin = Paint.Join.ROUND
+                targetPaint.strokeJoin = Paint.Join.ROUND
+                basePaint.strokeCap = Paint.Cap.ROUND
+                targetPaint.strokeCap = Paint.Cap.ROUND
+            }
+            animator.draw(canvas)
+        } finally {
+            basePaint.style = savedBaseStyle
+            targetPaint.style = savedTargetStyle
+            basePaint.strokeWidth = savedBaseStrokeWidth
+            targetPaint.strokeWidth = savedTargetStrokeWidth
+            basePaint.color = savedBaseColor
+            targetPaint.color = savedTargetColor
+        }
+    }
+
+    private fun scaleAlpha(color: Int, opacity: Float): Int {
+        val alpha = (Color.alpha(color) * opacity).toInt().coerceIn(0, 255)
+        return Color.argb(
+            alpha,
+            Color.red(color),
+            Color.green(color),
+            Color.blue(color),
+        )
     }
 
     fun animateColorChange() {
@@ -485,6 +573,8 @@ constructor(
         pw.println("    dozingColor=$dozingColor")
         pw.println("    lockScreenColor=$lockScreenColor")
         pw.println("    time=$time")
+        pw.println("    aodFraction=$aodFraction")
+        pw.println("    aodMode=$aodMode")
     }
 
     override fun onRtlPropertiesChanged(layoutDirection: Int) {
