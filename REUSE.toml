@@ -24,70 +24,61 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2009-2025 The Android Open Source Project"
 SPDX-License-Identifier = "Apache-2.0"
 
+# The SF Pro font is a pre-existing proprietary Apple font and is not covered by the OFL
+# annotations below.
+
 [[annotations]]
-path = "app/src/main/res/font/albertsans.ttf"
+path = "app/src/main/res/font/bodonimoda.ttf"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2023 The Albert Sans Project Authors (https://github.com/usted/Albert-Sans)"
+SPDX-FileCopyrightText = "2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)"
 SPDX-License-Identifier = "OFL-1.1"
 
 [[annotations]]
-path = "app/src/main/res/font/blaka.ttf"
+path = "app/src/main/res/font/cairo.ttf"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2019 The Blaka Project Authors (https://github.com/Gue3bara/Blaka)"
+SPDX-FileCopyrightText = "2009 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)"
 SPDX-License-Identifier = "OFL-1.1"
 
 [[annotations]]
-path = "app/src/main/res/font/creepster.ttf"
+path = "app/src/main/res/font/caveat.ttf"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2011, Font Diner, Inc (diner@fontdiner.com), with Reserved Font Names \"Creepster\""
-SPDX-License-Identifier = "OFL-1.1-RFN"
-
-[[annotations]]
-path = "app/src/main/res/font/kablammo.ttf"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2023 The Kablammo Project Authors (https://github.com/Vectro-Type-Foundry/kablammo)"
+SPDX-FileCopyrightText = "2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)"
 SPDX-License-Identifier = "OFL-1.1"
 
 [[annotations]]
-path = "app/src/main/res/font/modak.ttf"
+path = "app/src/main/res/font/courierprime.ttf"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2015 Ek Type (www.ektype.in)"
+SPDX-FileCopyrightText = "2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime)."
 SPDX-License-Identifier = "OFL-1.1"
 
 [[annotations]]
-path = "app/src/main/res/font/mysteryquest.ttf"
+path = "app/src/main/res/font/doto.ttf"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2012, Font Diner (www.fontdiner.com), with Reserved Font Name \"Mystery Quest\""
-SPDX-License-Identifier = "OFL-1.1-RFN"
-
-[[annotations]]
-path = "app/src/main/res/font/rubikdirt.ttf"
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2020 The Rubik Filtered Project Authors (https://https://github.com/NaN-xyz/Rubik-Filtered)"
+SPDX-FileCopyrightText = "2024-2024 The Doto Project Authors (https://github.com/oliverlalan/Doto)"
 SPDX-License-Identifier = "OFL-1.1"
 
 [[annotations]]
-path = "app/src/main/res/font/rubikdistressed.ttf"
+path = "app/src/main/res/font/exo2.ttf"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2020 The Rubik Filtered Project Authors (https://https://github.com/NaN-xyz/Rubik-Filtered)"
+SPDX-FileCopyrightText = "2013 The Exo 2 Project Authors (https://github.com/googlefonts/Exo-2.0)"
 SPDX-License-Identifier = "OFL-1.1"
 
 [[annotations]]
-path = "app/src/main/res/font/rubikgemstones.ttf"
+path = "app/src/main/res/font/ibmplexsans.ttf"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2020 The Rubik Filtered Project Authors (https://https://github.com/NaN-xyz/Rubik-Filtered)"
+SPDX-FileCopyrightText = "2018 IBM Corp. All rights reserved."
 SPDX-License-Identifier = "OFL-1.1"
 
 [[annotations]]
-path = "app/src/main/res/font/rubikmarkerhatch.ttf"
+path = "app/src/main/res/font/manrope.ttf"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2020 The Rubik Filtered Project Authors (https://https://github.com/NaN-xyz/Rubik-Filtered)"
+SPDX-FileCopyrightText = "2019 The Manrope Project Authors (https://github.com/sharanda/manrope)"
 SPDX-License-Identifier = "OFL-1.1"
 
 [[annotations]]
-path = "app/src/main/res/font/bungeeoutline.ttf"
+path = "app/src/main/res/font/oxanium.ttf"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)"
+SPDX-FileCopyrightText = "2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)"
 SPDX-License-Identifier = "OFL-1.1"
 
 [[annotations]]

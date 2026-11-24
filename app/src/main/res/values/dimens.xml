@@ -15,34 +15,26 @@
     <item name="keyguard_clock_line_spacing_scale_burmese" type="dimen" format="float">1</item>
 
     <!-- Per-font multipliers tuned for a consistent gap between the hour and minute lines -->
-    <!-- Albert Sans -->
-    <item name="keyguard_clock_line_spacing_scale_albertsans" type="dimen" format="float">0.68</item>
-    <!-- Blaka -->
-    <item name="keyguard_clock_line_spacing_scale_blaka" type="dimen" format="float">0.65</item>
-    <!-- Mystery Quest -->
-    <item name="keyguard_clock_line_spacing_scale_mysteryquest" type="dimen" format="float">0.71</item>
-    <!-- Ridge -->
-    <item name="keyguard_clock_line_spacing_scale_ridge" type="dimen" format="float">0.64</item>
-    <!-- Beauty -->
-    <item name="keyguard_clock_line_spacing_scale_beauty" type="dimen" format="float">0.61</item>
+    <!-- Manrope -->
+    <item name="keyguard_clock_line_spacing_scale_manrope" type="dimen" format="float">0.62</item>
+    <!-- Cairo -->
+    <item name="keyguard_clock_line_spacing_scale_cairo" type="dimen" format="float">0.42</item>
+    <!-- Oxanium -->
+    <item name="keyguard_clock_line_spacing_scale_oxanium" type="dimen" format="float">0.79</item>
+    <!-- Bodoni Moda -->
+    <item name="keyguard_clock_line_spacing_scale_bodonimoda" type="dimen" format="float">0.60</item>
     <!-- SF Pro -->
     <item name="keyguard_clock_line_spacing_scale_sfpro" type="dimen" format="float">0.70</item>
-    <!-- Accuratist -->
-    <item name="keyguard_clock_line_spacing_scale_accuratist" type="dimen" format="float">0.72</item>
-    <!-- Ndot57 -->
-    <item name="keyguard_clock_line_spacing_scale_nothingdot" type="dimen" format="float">0.84</item>
-    <!-- Asimovian -->
-    <item name="keyguard_clock_line_spacing_scale_asimovian" type="dimen" format="float">0.67</item>
-    <!-- Cabin Sketch -->
-    <item name="keyguard_clock_line_spacing_scale_cabinsketch" type="dimen" format="float">0.70</item>
-    <!-- Indie Flower -->
-    <item name="keyguard_clock_line_spacing_scale_indieflower" type="dimen" format="float">0.52</item>
-    <!-- Special Elite -->
-    <item name="keyguard_clock_line_spacing_scale_specialelite" type="dimen" format="float">0.87</item>
-    <!-- Dead Jim -->
-    <item name="keyguard_clock_line_spacing_scale_deadjim" type="dimen" format="float">0.92</item>
-    <!-- Bungee Outline -->
-    <item name="keyguard_clock_line_spacing_scale_bungeeoutline" type="dimen" format="float">0.66</item>
+    <!-- IBM Plex Sans -->
+    <item name="keyguard_clock_line_spacing_scale_ibmplexsans" type="dimen" format="float">0.63</item>
+    <!-- Doto -->
+    <item name="keyguard_clock_line_spacing_scale_doto" type="dimen" format="float">0.66</item>
+    <!-- Exo 2 -->
+    <item name="keyguard_clock_line_spacing_scale_exo2" type="dimen" format="float">0.68</item>
+    <!-- Caveat -->
+    <item name="keyguard_clock_line_spacing_scale_caveat" type="dimen" format="float">0.56</item>
+    <!-- Courier Prime -->
+    <item name="keyguard_clock_line_spacing_scale_courierprime" type="dimen" format="float">0.63</item>
     <!-- Rubik Glitch -->
     <item name="keyguard_clock_line_spacing_scale_rubikglitch" type="dimen" format="float">0.70</item>
     <!-- Rubik Wet Paint -->

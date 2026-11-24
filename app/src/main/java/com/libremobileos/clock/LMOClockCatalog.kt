@@ -5,38 +5,33 @@
 
 package com.libremobileos.clock
 
-const val ALBERT_SANS_CLOCK_ID = "AlbertSansClock"
-const val BLAKA_CLOCK_ID = "BlakaClock"
-const val MYSTERY_QUEST_CLOCK_ID = "MysteryQuestClock"
-const val RIDGE_CLOCK_ID = "RidgeClock"
-const val BEAUTY_CLOCK_ID = "BeautyClock"
+// Replaced clocks keep their original ID strings so existing selections survive the font swap.
+// The constant names reflect the replacement font.
+const val MANROPE_CLOCK_ID = "AlbertSansClock"
+const val CAIRO_CLOCK_ID = "BlakaClock"
+const val OXANIUM_CLOCK_ID = "RidgeClock"
+const val BODONI_MODA_CLOCK_ID = "BeautyClock"
+const val IBM_PLEX_SANS_CLOCK_ID = "AccuratistClock"
+const val DOTO_CLOCK_ID = "NothingDotClock"
+const val EXO_2_CLOCK_ID = "AsimovianClock"
+const val CAVEAT_CLOCK_ID = "IndieFlowerClock"
+const val COURIER_PRIME_CLOCK_ID = "SpecialEliteClock"
+
 const val SFPRO_CLOCK_ID = "SFProClock"
-const val ACCURATIST_CLOCK_ID = "AccuratistClock"
-const val NOTHINGDOT_CLOCK_ID = "NothingDotClock"
-const val ASIMOVIAN_CLOCK_ID = "AsimovianClock"
-const val CABINSKETCH_CLOCK_ID = "CabinSketchClock"
-const val INDIEFLOWER_CLOCK_ID = "IndieFlowerClock"
-const val SPECIALELITE_CLOCK_ID = "SpecialEliteClock"
-const val DEADJIM_CLOCK_ID = "DeadJimClock"
-const val BUNGEE_OUTLINE_CLOCK_ID = "BungeeOutlineClock"
 const val RUBIK_GLITCH_CLOCK_ID = "RubikGlitchClock"
 const val RUBIK_WET_PAINT_CLOCK_ID = "RubikWetPaintClock"
 
 val LMO_CLOCKS = listOf(
-    ALBERT_SANS_CLOCK_ID,
-    BLAKA_CLOCK_ID,
-    MYSTERY_QUEST_CLOCK_ID,
-    RIDGE_CLOCK_ID,
-    BEAUTY_CLOCK_ID,
+    MANROPE_CLOCK_ID,
+    CAIRO_CLOCK_ID,
+    OXANIUM_CLOCK_ID,
+    BODONI_MODA_CLOCK_ID,
     SFPRO_CLOCK_ID,
-    ACCURATIST_CLOCK_ID,
-    NOTHINGDOT_CLOCK_ID,
-    ASIMOVIAN_CLOCK_ID,
-    CABINSKETCH_CLOCK_ID,
-    INDIEFLOWER_CLOCK_ID,
-    SPECIALELITE_CLOCK_ID,
-    DEADJIM_CLOCK_ID,
-    BUNGEE_OUTLINE_CLOCK_ID,
+    IBM_PLEX_SANS_CLOCK_ID,
+    DOTO_CLOCK_ID,
+    EXO_2_CLOCK_ID,
+    CAVEAT_CLOCK_ID,
+    COURIER_PRIME_CLOCK_ID,
     RUBIK_GLITCH_CLOCK_ID,
     RUBIK_WET_PAINT_CLOCK_ID,
 )
@@ -49,63 +44,51 @@ val LMO_CLOCKS = listOf(
  */
 internal object LMOClockCatalog {
     fun nameRes(clockId: String): Int = when (clockId) {
-        ALBERT_SANS_CLOCK_ID -> R.string.clock_albert_sans_name
-        BLAKA_CLOCK_ID -> R.string.clock_blaka_name
-        MYSTERY_QUEST_CLOCK_ID -> R.string.clock_mystery_quest_name
-        RIDGE_CLOCK_ID -> R.string.clock_ridge_name
-        BEAUTY_CLOCK_ID -> R.string.clock_beauty_name
+        MANROPE_CLOCK_ID -> R.string.clock_manrope_name
+        CAIRO_CLOCK_ID -> R.string.clock_cairo_name
+        OXANIUM_CLOCK_ID -> R.string.clock_oxanium_name
+        BODONI_MODA_CLOCK_ID -> R.string.clock_bodonimoda_name
         SFPRO_CLOCK_ID -> R.string.clock_sfpro_name
-        ACCURATIST_CLOCK_ID -> R.string.clock_accuratist_name
-        NOTHINGDOT_CLOCK_ID -> R.string.clock_nothingdot_name
-        ASIMOVIAN_CLOCK_ID -> R.string.clock_asimovian_name
-        CABINSKETCH_CLOCK_ID -> R.string.clock_cabinsketch_name
-        INDIEFLOWER_CLOCK_ID -> R.string.clock_indieflower_name
-        SPECIALELITE_CLOCK_ID -> R.string.clock_specialelite_name
-        DEADJIM_CLOCK_ID -> R.string.clock_deadjim_name
-        BUNGEE_OUTLINE_CLOCK_ID -> R.string.clock_bungee_outline_name
+        IBM_PLEX_SANS_CLOCK_ID -> R.string.clock_ibmplexsans_name
+        DOTO_CLOCK_ID -> R.string.clock_doto_name
+        EXO_2_CLOCK_ID -> R.string.clock_exo2_name
+        CAVEAT_CLOCK_ID -> R.string.clock_caveat_name
+        COURIER_PRIME_CLOCK_ID -> R.string.clock_courierprime_name
         RUBIK_GLITCH_CLOCK_ID -> R.string.clock_rubik_glitch_name
         RUBIK_WET_PAINT_CLOCK_ID -> R.string.clock_rubik_wet_paint_name
         else -> R.string.app_name
     }
 
     fun descriptionRes(clockId: String): Int = when (clockId) {
-        ALBERT_SANS_CLOCK_ID -> R.string.clock_albert_sans_description
-        BLAKA_CLOCK_ID -> R.string.clock_blaka_description
-        MYSTERY_QUEST_CLOCK_ID -> R.string.clock_mystery_quest_description
-        RIDGE_CLOCK_ID -> R.string.clock_ridge_description
-        BEAUTY_CLOCK_ID -> R.string.clock_beauty_description
+        MANROPE_CLOCK_ID -> R.string.clock_manrope_description
+        CAIRO_CLOCK_ID -> R.string.clock_cairo_description
+        OXANIUM_CLOCK_ID -> R.string.clock_oxanium_description
+        BODONI_MODA_CLOCK_ID -> R.string.clock_bodonimoda_description
         SFPRO_CLOCK_ID -> R.string.clock_sfpro_description
-        ACCURATIST_CLOCK_ID -> R.string.clock_accuratist_description
-        NOTHINGDOT_CLOCK_ID -> R.string.clock_nothingdot_description
-        ASIMOVIAN_CLOCK_ID -> R.string.clock_asimovian_description
-        CABINSKETCH_CLOCK_ID -> R.string.clock_cabinsketch_description
-        INDIEFLOWER_CLOCK_ID -> R.string.clock_indieflower_description
-        SPECIALELITE_CLOCK_ID -> R.string.clock_specialelite_description
-        DEADJIM_CLOCK_ID -> R.string.clock_deadjim_description
-        BUNGEE_OUTLINE_CLOCK_ID -> R.string.clock_bungee_outline_description
+        IBM_PLEX_SANS_CLOCK_ID -> R.string.clock_ibmplexsans_description
+        DOTO_CLOCK_ID -> R.string.clock_doto_description
+        EXO_2_CLOCK_ID -> R.string.clock_exo2_description
+        CAVEAT_CLOCK_ID -> R.string.clock_caveat_description
+        COURIER_PRIME_CLOCK_ID -> R.string.clock_courierprime_description
         RUBIK_GLITCH_CLOCK_ID -> R.string.clock_rubik_glitch_description
         RUBIK_WET_PAINT_CLOCK_ID -> R.string.clock_rubik_wet_paint_description
-        else -> R.string.clock_albert_sans_description
+        else -> R.string.clock_manrope_description
     }
 
     fun fontRes(clockId: String): Int = when (clockId) {
-        ALBERT_SANS_CLOCK_ID -> R.font.albertsans
-        BLAKA_CLOCK_ID -> R.font.blaka
-        MYSTERY_QUEST_CLOCK_ID -> R.font.mysteryquest
-        RIDGE_CLOCK_ID -> R.font.ridge
-        BEAUTY_CLOCK_ID -> R.font.beauty
+        MANROPE_CLOCK_ID -> R.font.manrope
+        CAIRO_CLOCK_ID -> R.font.cairo
+        OXANIUM_CLOCK_ID -> R.font.oxanium
+        BODONI_MODA_CLOCK_ID -> R.font.bodonimoda
         SFPRO_CLOCK_ID -> R.font.sfpro_semibold_rounded
-        ACCURATIST_CLOCK_ID -> R.font.accuratist
-        NOTHINGDOT_CLOCK_ID -> R.font.nothingdot
-        ASIMOVIAN_CLOCK_ID -> R.font.asimovian
-        CABINSKETCH_CLOCK_ID -> R.font.cabinsketch
-        INDIEFLOWER_CLOCK_ID -> R.font.indieflower
-        SPECIALELITE_CLOCK_ID -> R.font.specialelite
-        DEADJIM_CLOCK_ID -> R.font.deadjim
-        BUNGEE_OUTLINE_CLOCK_ID -> R.font.bungeeoutline
+        IBM_PLEX_SANS_CLOCK_ID -> R.font.ibmplexsans
+        DOTO_CLOCK_ID -> R.font.doto
+        EXO_2_CLOCK_ID -> R.font.exo2
+        CAVEAT_CLOCK_ID -> R.font.caveat
+        COURIER_PRIME_CLOCK_ID -> R.font.courierprime
         RUBIK_GLITCH_CLOCK_ID -> R.font.rubikglitch
         RUBIK_WET_PAINT_CLOCK_ID -> R.font.rubikwetpaint
-        else -> R.font.accuratist
+        else -> R.font.manrope
     }
 
     /**
@@ -113,20 +96,16 @@ internal object LMOClockCatalog {
      * and minute lines of the large clock.
      */
     fun lineSpacingRes(clockId: String): Int = when (clockId) {
-        ALBERT_SANS_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_albertsans
-        BLAKA_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_blaka
-        MYSTERY_QUEST_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_mysteryquest
-        RIDGE_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_ridge
-        BEAUTY_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_beauty
+        MANROPE_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_manrope
+        CAIRO_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_cairo
+        OXANIUM_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_oxanium
+        BODONI_MODA_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_bodonimoda
         SFPRO_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_sfpro
-        ACCURATIST_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_accuratist
-        NOTHINGDOT_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_nothingdot
-        ASIMOVIAN_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_asimovian
-        CABINSKETCH_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_cabinsketch
-        INDIEFLOWER_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_indieflower
-        SPECIALELITE_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_specialelite
-        DEADJIM_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_deadjim
-        BUNGEE_OUTLINE_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_bungeeoutline
+        IBM_PLEX_SANS_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_ibmplexsans
+        DOTO_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_doto
+        EXO_2_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_exo2
+        CAVEAT_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_caveat
+        COURIER_PRIME_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_courierprime
         RUBIK_GLITCH_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikglitch
         RUBIK_WET_PAINT_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikwetpaint
         else -> R.dimen.keyguard_clock_line_spacing_scale

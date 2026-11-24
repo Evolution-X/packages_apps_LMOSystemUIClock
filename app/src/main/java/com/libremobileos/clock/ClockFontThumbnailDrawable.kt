@@ -32,6 +32,7 @@ class ClockFontThumbnailDrawable(
         this.typeface = typeface
         color = Color.BLACK
         textAlign = Paint.Align.CENTER
+        fontFeatureSettings = "tnum"
     }
 
     private var drawableAlpha = 255

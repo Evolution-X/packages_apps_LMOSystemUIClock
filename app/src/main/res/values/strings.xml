@@ -8,61 +8,45 @@
     <string name="app_name">LMOSystemUIClock</string>
 
     <!-- LMO Clocks list -->
-    <!-- Albert Sans -->
-    <string name="clock_albert_sans_name">Albert sans</string>
-    <string name="clock_albert_sans_description">Digital albert sans</string>
+    <!-- Manrope Clock -->
+    <string name="clock_manrope_name">Manrope</string>
+    <string name="clock_manrope_description">Geometric rounded sans-serif</string>
 
-    <!-- Blaka -->
-    <string name="clock_blaka_name">Blaka</string>
-    <string name="clock_blaka_description">Digital blaka</string>
+    <!-- Cairo Clock -->
+    <string name="clock_cairo_name">Cairo</string>
+    <string name="clock_cairo_description">Modern geometric sans-serif</string>
 
-    <!-- Mystery Quest -->
-    <string name="clock_mystery_quest_name">Mystery Quest</string>
-    <string name="clock_mystery_quest_description">Digital mystery quest</string>
+    <!-- Oxanium Clock -->
+    <string name="clock_oxanium_name">Oxanium</string>
+    <string name="clock_oxanium_description">Angular futuristic display</string>
 
-    <!-- Ridge Clock -->
-    <string name="clock_ridge_name">Ridge</string>
-    <string name="clock_ridge_description">Sharp and edgy design with ridge-like contours</string>
-
-    <!-- Beauty Clock -->
-    <string name="clock_beauty_name">Beauty</string>
-    <string name="clock_beauty_description">Elegant and graceful flowing letterforms</string>
+    <!-- Bodoni Moda Clock -->
+    <string name="clock_bodonimoda_name">Bodoni Moda</string>
+    <string name="clock_bodonimoda_description">High-contrast serif display</string>
 
     <!-- SF Pro Clock -->
     <string name="clock_sfpro_name">SF Pro Rounded</string>
     <string name="clock_sfpro_description">Modern rounded sans-serif with clean aesthetics</string>
 
-    <!-- Accuratist Clock -->
-    <string name="clock_accuratist_name">Accuratist</string>
-    <string name="clock_accuratist_description">Precise and technical geometric design</string>
+    <!-- IBM Plex Sans Clock -->
+    <string name="clock_ibmplexsans_name">IBM Plex Sans</string>
+    <string name="clock_ibmplexsans_description">Technical humanist sans-serif</string>
 
-    <!-- Ndot57 Clock -->
-    <string name="clock_nothingdot_name">Ndot</string>
-    <string name="clock_nothingdot_description">Nothing dot clock</string>
+    <!-- Doto Clock -->
+    <string name="clock_doto_name">Doto</string>
+    <string name="clock_doto_description">Dot-matrix display</string>
 
-    <!-- Asimovian Clock -->
-    <string name="clock_asimovian_name">Asimovian</string>
-    <string name="clock_asimovian_description">Retro-futuristic sci-fi design</string>
+    <!-- Exo 2 Clock -->
+    <string name="clock_exo2_name">Exo 2</string>
+    <string name="clock_exo2_description">Futuristic geometric sans-serif</string>
 
-    <!-- Cabin Sketch Clock -->
-    <string name="clock_cabinsketch_name">Cabin Sketch</string>
-    <string name="clock_cabinsketch_description">Distressed playful design</string>
+    <!-- Caveat Clock -->
+    <string name="clock_caveat_name">Caveat</string>
+    <string name="clock_caveat_description">Handwritten script</string>
 
-    <!-- Indie Flower Clock -->
-    <string name="clock_indieflower_name">Indie Flower</string>
-    <string name="clock_indieflower_description">Playful child-like calligraphy</string>
-
-    <!-- Special Elite Clock -->
-    <string name="clock_specialelite_name">Special Elite</string>
-    <string name="clock_specialelite_description">Typewriter styled font</string>
-
-    <!-- Dead Jim Clock -->
-    <string name="clock_deadjim_name">He\'s Dead Jim</string>
-    <string name="clock_deadjim_description">Star Trek styled font</string>
-
-    <!-- Bungee Outline Clock -->
-    <string name="clock_bungee_outline_name">Bungee Outline</string>
-    <string name="clock_bungee_outline_description">Bold outlined block lettering</string>
+    <!-- Courier Prime Clock -->
+    <string name="clock_courierprime_name">Courier Prime</string>
+    <string name="clock_courierprime_description">Typewriter monospace</string>
 
     <!-- Rubik Glitch Clock -->
     <string name="clock_rubik_glitch_name">Rubik Glitch</string>
