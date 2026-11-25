@@ -34,12 +34,12 @@ const val MICRO5_CLOCK_ID = "Micro5Clock"
 const val BEVAN_CLOCK_ID = "BevanClock"
 
 const val SFPRO_CLOCK_ID = "SFProClock"
-const val FOLDIT_CLOCK_ID = "FolditClock"
+const val RUBIK_ISO_CLOCK_ID = "FolditClock"
 const val RUBIK_GLITCH_CLOCK_ID = "RubikGlitchClock"
 const val RUBIK_WET_PAINT_CLOCK_ID = "RubikWetPaintClock"
 
 const val HANDJET_CLOCK_ID = "HandjetClock"
-const val SIXTYFOUR_CONVERGENCE_CLOCK_ID = "SixtyfourConvergenceClock"
+const val SIXTYFOUR_CLOCK_ID = "SixtyfourConvergenceClock"
 const val JERSEY20_CLOCK_ID = "Jersey20Clock"
 const val BLACK_OPS_ONE_CLOCK_ID = "BlackOpsOneClock"
 const val RUBIK_MOONROCKS_CLOCK_ID = "RubikMoonrocksClock"
@@ -62,7 +62,7 @@ val LMO_CLOCKS = listOf(
     RUBIK_MARKER_HATCH_CLOCK_ID,
     RUBIK_GEMSTONES_CLOCK_ID,
     MAJOR_MONO_DISPLAY_CLOCK_ID,
-    FOLDIT_CLOCK_ID,
+    RUBIK_ISO_CLOCK_ID,
     RUBIK_GLITCH_CLOCK_ID,
     RUBIK_WET_PAINT_CLOCK_ID,
     MONOFETT_CLOCK_ID,
@@ -77,7 +77,7 @@ val LMO_CLOCKS = listOf(
     MICRO5_CLOCK_ID,
     BEVAN_CLOCK_ID,
     HANDJET_CLOCK_ID,
-    SIXTYFOUR_CONVERGENCE_CLOCK_ID,
+    SIXTYFOUR_CLOCK_ID,
     JERSEY20_CLOCK_ID,
     BLACK_OPS_ONE_CLOCK_ID,
     RUBIK_MOONROCKS_CLOCK_ID,
@@ -120,7 +120,7 @@ internal object LMOClockCatalog {
         RUBIK_MARKER_HATCH_CLOCK_ID -> R.string.clock_rubik_marker_hatch_name
         RUBIK_GEMSTONES_CLOCK_ID -> R.string.clock_rubik_gemstones_name
         MAJOR_MONO_DISPLAY_CLOCK_ID -> R.string.clock_majormonodisplay_name
-        FOLDIT_CLOCK_ID -> R.string.clock_foldit_name
+        RUBIK_ISO_CLOCK_ID -> R.string.clock_rubikiso_name
         RUBIK_GLITCH_CLOCK_ID -> R.string.clock_rubik_glitch_name
         RUBIK_WET_PAINT_CLOCK_ID -> R.string.clock_rubik_wet_paint_name
         MONOFETT_CLOCK_ID -> R.string.clock_monofett_name
@@ -135,7 +135,7 @@ internal object LMOClockCatalog {
         MICRO5_CLOCK_ID -> R.string.clock_micro5_name
         BEVAN_CLOCK_ID -> R.string.clock_bevan_name
         HANDJET_CLOCK_ID -> R.string.clock_handjet_name
-        SIXTYFOUR_CONVERGENCE_CLOCK_ID -> R.string.clock_sixtyfourconvergence_name
+        SIXTYFOUR_CLOCK_ID -> R.string.clock_sixtyfour_name
         JERSEY20_CLOCK_ID -> R.string.clock_jersey20_name
         BLACK_OPS_ONE_CLOCK_ID -> R.string.clock_blackopsone_name
         RUBIK_MOONROCKS_CLOCK_ID -> R.string.clock_rubik_moonrocks_name
@@ -160,7 +160,7 @@ internal object LMOClockCatalog {
         RUBIK_MARKER_HATCH_CLOCK_ID -> R.string.clock_rubik_marker_hatch_description
         RUBIK_GEMSTONES_CLOCK_ID -> R.string.clock_rubik_gemstones_description
         MAJOR_MONO_DISPLAY_CLOCK_ID -> R.string.clock_majormonodisplay_description
-        FOLDIT_CLOCK_ID -> R.string.clock_foldit_description
+        RUBIK_ISO_CLOCK_ID -> R.string.clock_rubikiso_description
         RUBIK_GLITCH_CLOCK_ID -> R.string.clock_rubik_glitch_description
         RUBIK_WET_PAINT_CLOCK_ID -> R.string.clock_rubik_wet_paint_description
         MONOFETT_CLOCK_ID -> R.string.clock_monofett_description
@@ -175,7 +175,7 @@ internal object LMOClockCatalog {
         MICRO5_CLOCK_ID -> R.string.clock_micro5_description
         BEVAN_CLOCK_ID -> R.string.clock_bevan_description
         HANDJET_CLOCK_ID -> R.string.clock_handjet_description
-        SIXTYFOUR_CONVERGENCE_CLOCK_ID -> R.string.clock_sixtyfourconvergence_description
+        SIXTYFOUR_CLOCK_ID -> R.string.clock_sixtyfour_description
         JERSEY20_CLOCK_ID -> R.string.clock_jersey20_description
         BLACK_OPS_ONE_CLOCK_ID -> R.string.clock_blackopsone_description
         RUBIK_MOONROCKS_CLOCK_ID -> R.string.clock_rubik_moonrocks_description
@@ -200,7 +200,7 @@ internal object LMOClockCatalog {
         RUBIK_MARKER_HATCH_CLOCK_ID -> R.font.rubikmarkerhatch
         RUBIK_GEMSTONES_CLOCK_ID -> R.font.rubikgemstones
         MAJOR_MONO_DISPLAY_CLOCK_ID -> R.font.majormonodisplay
-        FOLDIT_CLOCK_ID -> R.font.foldit
+        RUBIK_ISO_CLOCK_ID -> R.font.rubikiso
         RUBIK_GLITCH_CLOCK_ID -> R.font.rubikglitch
         RUBIK_WET_PAINT_CLOCK_ID -> R.font.rubikwetpaint
         MONOFETT_CLOCK_ID -> R.font.monofett
@@ -215,7 +215,7 @@ internal object LMOClockCatalog {
         MICRO5_CLOCK_ID -> R.font.micro5
         BEVAN_CLOCK_ID -> R.font.bevan
         HANDJET_CLOCK_ID -> R.font.handjet
-        SIXTYFOUR_CONVERGENCE_CLOCK_ID -> R.font.sixtyfourconvergence
+        SIXTYFOUR_CLOCK_ID -> R.font.sixtyfour
         JERSEY20_CLOCK_ID -> R.font.jersey20
         BLACK_OPS_ONE_CLOCK_ID -> R.font.blackopsone
         RUBIK_MOONROCKS_CLOCK_ID -> R.font.rubikmoonrocks
@@ -247,7 +247,7 @@ internal object LMOClockCatalog {
         RUBIK_GEMSTONES_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikgemstones
         MAJOR_MONO_DISPLAY_CLOCK_ID ->
             R.dimen.keyguard_clock_line_spacing_scale_majormonodisplay
-        FOLDIT_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_foldit
+        RUBIK_ISO_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikiso
         RUBIK_GLITCH_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikglitch
         RUBIK_WET_PAINT_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikwetpaint
         MONOFETT_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_monofett
@@ -264,8 +264,7 @@ internal object LMOClockCatalog {
         MICRO5_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_micro5
         BEVAN_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_bevan
         HANDJET_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_handjet
-        SIXTYFOUR_CONVERGENCE_CLOCK_ID ->
-            R.dimen.keyguard_clock_line_spacing_scale_sixtyfourconvergence
+        SIXTYFOUR_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_sixtyfour
         JERSEY20_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_jersey20
         BLACK_OPS_ONE_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_blackopsone
         RUBIK_MOONROCKS_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikmoonrocks
@@ -286,7 +285,7 @@ internal object LMOClockCatalog {
         BODONI_MODA_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.022f)
         COURIER_PRIME_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.022f)
         MAJOR_MONO_DISPLAY_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.022f)
-        FOLDIT_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.028f)
+        RUBIK_ISO_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.028f)
         DOTO_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         RUBIK_BEASTLY_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.028f)
         RUBIK_GLITCH_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
@@ -303,6 +302,7 @@ internal object LMOClockCatalog {
         SYNE_MONO_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         BEVAN_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         HANDJET_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.022f)
+        SIXTYFOUR_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         JERSEY20_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         BLACK_OPS_ONE_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         RUBIK_MOONROCKS_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
@@ -313,7 +313,6 @@ internal object LMOClockCatalog {
         CAVEAT_CLOCK_ID,
         VT323_CLOCK_ID,
         MICRO5_CLOCK_ID,
-        SIXTYFOUR_CONVERGENCE_CLOCK_ID,
         RUBIK_DOODLE_SHADOW_CLOCK_ID,
         RUBIK_SCRIBBLE_CLOCK_ID -> AodStyle(AodMode.FILLED)
         else -> AodStyle(AodMode.FILLED)

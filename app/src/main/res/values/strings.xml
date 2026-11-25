@@ -60,9 +60,9 @@
     <string name="clock_majormonodisplay_name">Major Mono Display</string>
     <string name="clock_majormonodisplay_description">Geometric monospaced display</string>
 
-    <!-- Foldit Clock -->
-    <string name="clock_foldit_name">Foldit</string>
-    <string name="clock_foldit_description">Folded ribbon display</string>
+    <!-- Rubik Iso Clock -->
+    <string name="clock_rubikiso_name">Rubik Iso</string>
+    <string name="clock_rubikiso_description">Isometric line texture</string>
 
     <!-- Rubik Glitch Clock -->
     <string name="clock_rubik_glitch_name">Rubik Glitch</string>
@@ -120,9 +120,9 @@
     <string name="clock_handjet_name">Handjet</string>
     <string name="clock_handjet_description">Variable pixel-grid display</string>
 
-    <!-- Sixtyfour Convergence Clock -->
-    <string name="clock_sixtyfourconvergence_name">Sixtyfour Convergence</string>
-    <string name="clock_sixtyfourconvergence_description">CRT scanline pixel</string>
+    <!-- Sixtyfour Clock -->
+    <string name="clock_sixtyfour_name">Sixtyfour</string>
+    <string name="clock_sixtyfour_description">CRT scanline pixel</string>
 
     <!-- Jersey 20 Clock -->
     <string name="clock_jersey20_name">Jersey 20</string>
