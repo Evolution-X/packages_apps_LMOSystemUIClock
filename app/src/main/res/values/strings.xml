@@ -72,6 +72,30 @@
     <string name="clock_rubik_wet_paint_name">Rubik Wet Paint</string>
     <string name="clock_rubik_wet_paint_description">Dripping wet-paint lettering</string>
 
+    <!-- Monofett Clock -->
+    <string name="clock_monofett_name">Monofett</string>
+    <string name="clock_monofett_description">Ultra-bold novelty monospace</string>
+
+    <!-- VT323 Clock -->
+    <string name="clock_vt323_name">VT323</string>
+    <string name="clock_vt323_description">Retro terminal monospace</string>
+
+    <!-- Gasoek One Clock -->
+    <string name="clock_gasoekone_name">Gasoek One</string>
+    <string name="clock_gasoekone_description">Heavy quirky display</string>
+
+    <!-- Saira Stencil One Clock -->
+    <string name="clock_sairastencilone_name">Saira Stencil One</string>
+    <string name="clock_sairastencilone_description">Bold stencil display</string>
+
+    <!-- Rubik Bubbles Clock -->
+    <string name="clock_rubik_bubbles_name">Rubik Bubbles</string>
+    <string name="clock_rubik_bubbles_description">Rounded bubbly lettering</string>
+
+    <!-- Rubik Vinyl Clock -->
+    <string name="clock_rubik_vinyl_name">Rubik Vinyl</string>
+    <string name="clock_rubik_vinyl_description">Concentric vinyl-groove texture</string>
+
     <!-- Skeleton string format for displaying the time in 12-hour format. -->
     <string name="clock_12hr_format">hm</string>
 

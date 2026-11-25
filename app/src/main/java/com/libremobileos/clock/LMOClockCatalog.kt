@@ -20,6 +20,13 @@ const val RUBIK_MARKER_HATCH_CLOCK_ID = "BlakaClock"
 const val RUBIK_GEMSTONES_CLOCK_ID = "AccuratistClock"
 const val MAJOR_MONO_DISPLAY_CLOCK_ID = "AsimovianClock"
 
+const val MONOFETT_CLOCK_ID = "MonofettClock"
+const val VT323_CLOCK_ID = "VT323Clock"
+const val GASOEK_ONE_CLOCK_ID = "GasoekOneClock"
+const val SAIRA_STENCIL_ONE_CLOCK_ID = "SairaStencilOneClock"
+const val RUBIK_BUBBLES_CLOCK_ID = "RubikBubblesClock"
+const val RUBIK_VINYL_CLOCK_ID = "RubikVinylClock"
+
 const val SFPRO_CLOCK_ID = "SFProClock"
 const val FOLDIT_CLOCK_ID = "FolditClock"
 const val RUBIK_GLITCH_CLOCK_ID = "RubikGlitchClock"
@@ -42,6 +49,12 @@ val LMO_CLOCKS = listOf(
     FOLDIT_CLOCK_ID,
     RUBIK_GLITCH_CLOCK_ID,
     RUBIK_WET_PAINT_CLOCK_ID,
+    MONOFETT_CLOCK_ID,
+    VT323_CLOCK_ID,
+    GASOEK_ONE_CLOCK_ID,
+    SAIRA_STENCIL_ONE_CLOCK_ID,
+    RUBIK_BUBBLES_CLOCK_ID,
+    RUBIK_VINYL_CLOCK_ID,
 )
 
 /** How a clock face is drawn while the screen is in AOD. */
@@ -80,6 +93,12 @@ internal object LMOClockCatalog {
         FOLDIT_CLOCK_ID -> R.string.clock_foldit_name
         RUBIK_GLITCH_CLOCK_ID -> R.string.clock_rubik_glitch_name
         RUBIK_WET_PAINT_CLOCK_ID -> R.string.clock_rubik_wet_paint_name
+        MONOFETT_CLOCK_ID -> R.string.clock_monofett_name
+        VT323_CLOCK_ID -> R.string.clock_vt323_name
+        GASOEK_ONE_CLOCK_ID -> R.string.clock_gasoekone_name
+        SAIRA_STENCIL_ONE_CLOCK_ID -> R.string.clock_sairastencilone_name
+        RUBIK_BUBBLES_CLOCK_ID -> R.string.clock_rubik_bubbles_name
+        RUBIK_VINYL_CLOCK_ID -> R.string.clock_rubik_vinyl_name
         else -> R.string.app_name
     }
 
@@ -100,6 +119,12 @@ internal object LMOClockCatalog {
         FOLDIT_CLOCK_ID -> R.string.clock_foldit_description
         RUBIK_GLITCH_CLOCK_ID -> R.string.clock_rubik_glitch_description
         RUBIK_WET_PAINT_CLOCK_ID -> R.string.clock_rubik_wet_paint_description
+        MONOFETT_CLOCK_ID -> R.string.clock_monofett_description
+        VT323_CLOCK_ID -> R.string.clock_vt323_description
+        GASOEK_ONE_CLOCK_ID -> R.string.clock_gasoekone_description
+        SAIRA_STENCIL_ONE_CLOCK_ID -> R.string.clock_sairastencilone_description
+        RUBIK_BUBBLES_CLOCK_ID -> R.string.clock_rubik_bubbles_description
+        RUBIK_VINYL_CLOCK_ID -> R.string.clock_rubik_vinyl_description
         else -> R.string.clock_manrope_description
     }
 
@@ -120,6 +145,12 @@ internal object LMOClockCatalog {
         FOLDIT_CLOCK_ID -> R.font.foldit
         RUBIK_GLITCH_CLOCK_ID -> R.font.rubikglitch
         RUBIK_WET_PAINT_CLOCK_ID -> R.font.rubikwetpaint
+        MONOFETT_CLOCK_ID -> R.font.monofett
+        VT323_CLOCK_ID -> R.font.vt323
+        GASOEK_ONE_CLOCK_ID -> R.font.gasoekone
+        SAIRA_STENCIL_ONE_CLOCK_ID -> R.font.sairastencilone
+        RUBIK_BUBBLES_CLOCK_ID -> R.font.rubikbubbles
+        RUBIK_VINYL_CLOCK_ID -> R.font.rubikvinyl
         else -> R.font.manrope
     }
 
@@ -147,6 +178,13 @@ internal object LMOClockCatalog {
         FOLDIT_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_foldit
         RUBIK_GLITCH_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikglitch
         RUBIK_WET_PAINT_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikwetpaint
+        MONOFETT_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_monofett
+        VT323_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_vt323
+        GASOEK_ONE_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_gasoekone
+        SAIRA_STENCIL_ONE_CLOCK_ID ->
+            R.dimen.keyguard_clock_line_spacing_scale_sairastencilone
+        RUBIK_BUBBLES_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikbubbles
+        RUBIK_VINYL_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikvinyl
         else -> R.dimen.keyguard_clock_line_spacing_scale
     }
 
@@ -166,7 +204,13 @@ internal object LMOClockCatalog {
         RUBIK_WET_PAINT_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         RUBIK_MARKER_HATCH_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         RUBIK_GEMSTONES_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        MONOFETT_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        GASOEK_ONE_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        SAIRA_STENCIL_ONE_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        RUBIK_BUBBLES_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        RUBIK_VINYL_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         CAVEAT_CLOCK_ID,
+        VT323_CLOCK_ID,
         RUBIK_DOODLE_SHADOW_CLOCK_ID,
         RUBIK_SCRIBBLE_CLOCK_ID -> AodStyle(AodMode.FILLED)
         else -> AodStyle(AodMode.FILLED)
