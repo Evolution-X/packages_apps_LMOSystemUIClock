@@ -96,6 +96,26 @@
     <string name="clock_rubik_vinyl_name">Rubik Vinyl</string>
     <string name="clock_rubik_vinyl_description">Concentric vinyl-groove texture</string>
 
+    <!-- Syne Clock -->
+    <string name="clock_syne_name">Syne</string>
+    <string name="clock_syne_description">Wide funky display</string>
+
+    <!-- Bricolage Grotesque Clock -->
+    <string name="clock_bricolagegrotesque_name">Bricolage Grotesque</string>
+    <string name="clock_bricolagegrotesque_description">Expressive display sans</string>
+
+    <!-- Syne Mono Clock -->
+    <string name="clock_synemono_name">Syne Mono</string>
+    <string name="clock_synemono_description">Quirky monospace</string>
+
+    <!-- Micro 5 Clock -->
+    <string name="clock_micro5_name">Micro 5</string>
+    <string name="clock_micro5_description">Compact LED pixel</string>
+
+    <!-- Bevan Clock -->
+    <string name="clock_bevan_name">Bevan</string>
+    <string name="clock_bevan_description">Heavy slab serif</string>
+
     <!-- Skeleton string format for displaying the time in 12-hour format. -->
     <string name="clock_12hr_format">hm</string>
 

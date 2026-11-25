@@ -27,6 +27,12 @@ const val SAIRA_STENCIL_ONE_CLOCK_ID = "SairaStencilOneClock"
 const val RUBIK_BUBBLES_CLOCK_ID = "RubikBubblesClock"
 const val RUBIK_VINYL_CLOCK_ID = "RubikVinylClock"
 
+const val SYNE_CLOCK_ID = "SyneClock"
+const val BRICOLAGE_GROTESQUE_CLOCK_ID = "BricolageGrotesqueClock"
+const val SYNE_MONO_CLOCK_ID = "SyneMonoClock"
+const val MICRO5_CLOCK_ID = "Micro5Clock"
+const val BEVAN_CLOCK_ID = "BevanClock"
+
 const val SFPRO_CLOCK_ID = "SFProClock"
 const val FOLDIT_CLOCK_ID = "FolditClock"
 const val RUBIK_GLITCH_CLOCK_ID = "RubikGlitchClock"
@@ -55,6 +61,11 @@ val LMO_CLOCKS = listOf(
     SAIRA_STENCIL_ONE_CLOCK_ID,
     RUBIK_BUBBLES_CLOCK_ID,
     RUBIK_VINYL_CLOCK_ID,
+    SYNE_CLOCK_ID,
+    BRICOLAGE_GROTESQUE_CLOCK_ID,
+    SYNE_MONO_CLOCK_ID,
+    MICRO5_CLOCK_ID,
+    BEVAN_CLOCK_ID,
 )
 
 /** How a clock face is drawn while the screen is in AOD. */
@@ -99,6 +110,11 @@ internal object LMOClockCatalog {
         SAIRA_STENCIL_ONE_CLOCK_ID -> R.string.clock_sairastencilone_name
         RUBIK_BUBBLES_CLOCK_ID -> R.string.clock_rubik_bubbles_name
         RUBIK_VINYL_CLOCK_ID -> R.string.clock_rubik_vinyl_name
+        SYNE_CLOCK_ID -> R.string.clock_syne_name
+        BRICOLAGE_GROTESQUE_CLOCK_ID -> R.string.clock_bricolagegrotesque_name
+        SYNE_MONO_CLOCK_ID -> R.string.clock_synemono_name
+        MICRO5_CLOCK_ID -> R.string.clock_micro5_name
+        BEVAN_CLOCK_ID -> R.string.clock_bevan_name
         else -> R.string.app_name
     }
 
@@ -125,6 +141,11 @@ internal object LMOClockCatalog {
         SAIRA_STENCIL_ONE_CLOCK_ID -> R.string.clock_sairastencilone_description
         RUBIK_BUBBLES_CLOCK_ID -> R.string.clock_rubik_bubbles_description
         RUBIK_VINYL_CLOCK_ID -> R.string.clock_rubik_vinyl_description
+        SYNE_CLOCK_ID -> R.string.clock_syne_description
+        BRICOLAGE_GROTESQUE_CLOCK_ID -> R.string.clock_bricolagegrotesque_description
+        SYNE_MONO_CLOCK_ID -> R.string.clock_synemono_description
+        MICRO5_CLOCK_ID -> R.string.clock_micro5_description
+        BEVAN_CLOCK_ID -> R.string.clock_bevan_description
         else -> R.string.clock_manrope_description
     }
 
@@ -151,6 +172,11 @@ internal object LMOClockCatalog {
         SAIRA_STENCIL_ONE_CLOCK_ID -> R.font.sairastencilone
         RUBIK_BUBBLES_CLOCK_ID -> R.font.rubikbubbles
         RUBIK_VINYL_CLOCK_ID -> R.font.rubikvinyl
+        SYNE_CLOCK_ID -> R.font.syne
+        BRICOLAGE_GROTESQUE_CLOCK_ID -> R.font.bricolagegrotesque
+        SYNE_MONO_CLOCK_ID -> R.font.synemono
+        MICRO5_CLOCK_ID -> R.font.micro5
+        BEVAN_CLOCK_ID -> R.font.bevan
         else -> R.font.manrope
     }
 
@@ -185,6 +211,12 @@ internal object LMOClockCatalog {
             R.dimen.keyguard_clock_line_spacing_scale_sairastencilone
         RUBIK_BUBBLES_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikbubbles
         RUBIK_VINYL_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikvinyl
+        SYNE_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_syne
+        BRICOLAGE_GROTESQUE_CLOCK_ID ->
+            R.dimen.keyguard_clock_line_spacing_scale_bricolagegrotesque
+        SYNE_MONO_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_synemono
+        MICRO5_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_micro5
+        BEVAN_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_bevan
         else -> R.dimen.keyguard_clock_line_spacing_scale
     }
 
@@ -209,8 +241,13 @@ internal object LMOClockCatalog {
         SAIRA_STENCIL_ONE_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         RUBIK_BUBBLES_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         RUBIK_VINYL_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        SYNE_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        BRICOLAGE_GROTESQUE_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        SYNE_MONO_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        BEVAN_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         CAVEAT_CLOCK_ID,
         VT323_CLOCK_ID,
+        MICRO5_CLOCK_ID,
         RUBIK_DOODLE_SHADOW_CLOCK_ID,
         RUBIK_SCRIBBLE_CLOCK_ID -> AodStyle(AodMode.FILLED)
         else -> AodStyle(AodMode.FILLED)

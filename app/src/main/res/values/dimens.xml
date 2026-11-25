@@ -59,4 +59,14 @@
     <item name="keyguard_clock_line_spacing_scale_rubikbubbles" type="dimen" format="float">0.73</item>
     <!-- Rubik Vinyl -->
     <item name="keyguard_clock_line_spacing_scale_rubikvinyl" type="dimen" format="float">0.81</item>
+    <!-- Syne -->
+    <item name="keyguard_clock_line_spacing_scale_syne" type="dimen" format="float">0.77</item>
+    <!-- Bricolage Grotesque -->
+    <item name="keyguard_clock_line_spacing_scale_bricolagegrotesque" type="dimen" format="float">0.66</item>
+    <!-- Syne Mono -->
+    <item name="keyguard_clock_line_spacing_scale_synemono" type="dimen" format="float">0.64</item>
+    <!-- Micro 5 -->
+    <item name="keyguard_clock_line_spacing_scale_micro5" type="dimen" format="float">0.55</item>
+    <!-- Bevan -->
+    <item name="keyguard_clock_line_spacing_scale_bevan" type="dimen" format="float">0.49</item>
 </resources>
