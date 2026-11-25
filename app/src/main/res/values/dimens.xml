@@ -69,4 +69,22 @@
     <item name="keyguard_clock_line_spacing_scale_micro5" type="dimen" format="float">0.55</item>
     <!-- Bevan -->
     <item name="keyguard_clock_line_spacing_scale_bevan" type="dimen" format="float">0.49</item>
+    <!-- Handjet -->
+    <item name="keyguard_clock_line_spacing_scale_handjet" type="dimen" format="float">0.67</item>
+    <!-- Sixtyfour Convergence -->
+    <item name="keyguard_clock_line_spacing_scale_sixtyfourconvergence" type="dimen" format="float">0.95</item>
+    <!-- Jersey 20 -->
+    <item name="keyguard_clock_line_spacing_scale_jersey20" type="dimen" format="float">0.69</item>
+    <!-- Black Ops One -->
+    <item name="keyguard_clock_line_spacing_scale_blackopsone" type="dimen" format="float">0.60</item>
+    <!-- Rubik Moonrocks -->
+    <item name="keyguard_clock_line_spacing_scale_rubikmoonrocks" type="dimen" format="float">0.70</item>
+    <!-- Rubik Spray Paint -->
+    <item name="keyguard_clock_line_spacing_scale_rubikspraypaint" type="dimen" format="float">0.75</item>
+    <!-- Grandstander -->
+    <item name="keyguard_clock_line_spacing_scale_grandstander" type="dimen" format="float">0.80</item>
+    <!-- Space Mono -->
+    <item name="keyguard_clock_line_spacing_scale_spacemono" type="dimen" format="float">0.56</item>
+    <!-- Fjalla One -->
+    <item name="keyguard_clock_line_spacing_scale_fjallaone" type="dimen" format="float">0.75</item>
 </resources>

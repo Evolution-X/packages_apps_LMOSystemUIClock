@@ -116,6 +116,42 @@
     <string name="clock_bevan_name">Bevan</string>
     <string name="clock_bevan_description">Heavy slab serif</string>
 
+    <!-- Handjet Clock -->
+    <string name="clock_handjet_name">Handjet</string>
+    <string name="clock_handjet_description">Variable pixel-grid display</string>
+
+    <!-- Sixtyfour Convergence Clock -->
+    <string name="clock_sixtyfourconvergence_name">Sixtyfour Convergence</string>
+    <string name="clock_sixtyfourconvergence_description">CRT scanline pixel</string>
+
+    <!-- Jersey 20 Clock -->
+    <string name="clock_jersey20_name">Jersey 20</string>
+    <string name="clock_jersey20_description">Chunky sports-jersey pixel</string>
+
+    <!-- Black Ops One Clock -->
+    <string name="clock_blackopsone_name">Black Ops One</string>
+    <string name="clock_blackopsone_description">Rough military stencil</string>
+
+    <!-- Rubik Moonrocks Clock -->
+    <string name="clock_rubik_moonrocks_name">Rubik Moonrocks</string>
+    <string name="clock_rubik_moonrocks_description">Cratered moon-rock texture</string>
+
+    <!-- Rubik Spray Paint Clock -->
+    <string name="clock_rubik_spray_paint_name">Rubik Spray Paint</string>
+    <string name="clock_rubik_spray_paint_description">Spray-painted stencil texture</string>
+
+    <!-- Grandstander Clock -->
+    <string name="clock_grandstander_name">Grandstander</string>
+    <string name="clock_grandstander_description">Playful rounded display</string>
+
+    <!-- Space Mono Clock -->
+    <string name="clock_spacemono_name">Space Mono</string>
+    <string name="clock_spacemono_description">Quirky retro-tech monospace</string>
+
+    <!-- Fjalla One Clock -->
+    <string name="clock_fjallaone_name">Fjalla One</string>
+    <string name="clock_fjallaone_description">Tall condensed poster sans</string>
+
     <!-- Skeleton string format for displaying the time in 12-hour format. -->
     <string name="clock_12hr_format">hm</string>
 

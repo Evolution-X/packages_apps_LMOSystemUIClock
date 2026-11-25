@@ -38,6 +38,16 @@ const val FOLDIT_CLOCK_ID = "FolditClock"
 const val RUBIK_GLITCH_CLOCK_ID = "RubikGlitchClock"
 const val RUBIK_WET_PAINT_CLOCK_ID = "RubikWetPaintClock"
 
+const val HANDJET_CLOCK_ID = "HandjetClock"
+const val SIXTYFOUR_CONVERGENCE_CLOCK_ID = "SixtyfourConvergenceClock"
+const val JERSEY20_CLOCK_ID = "Jersey20Clock"
+const val BLACK_OPS_ONE_CLOCK_ID = "BlackOpsOneClock"
+const val RUBIK_MOONROCKS_CLOCK_ID = "RubikMoonrocksClock"
+const val RUBIK_SPRAY_PAINT_CLOCK_ID = "RubikSprayPaintClock"
+const val GRANDSTANDER_CLOCK_ID = "GrandstanderClock"
+const val SPACE_MONO_CLOCK_ID = "SpaceMonoClock"
+const val FJALLA_ONE_CLOCK_ID = "FjallaOneClock"
+
 val LMO_CLOCKS = listOf(
     MANROPE_CLOCK_ID,
     SFPRO_CLOCK_ID,
@@ -66,6 +76,15 @@ val LMO_CLOCKS = listOf(
     SYNE_MONO_CLOCK_ID,
     MICRO5_CLOCK_ID,
     BEVAN_CLOCK_ID,
+    HANDJET_CLOCK_ID,
+    SIXTYFOUR_CONVERGENCE_CLOCK_ID,
+    JERSEY20_CLOCK_ID,
+    BLACK_OPS_ONE_CLOCK_ID,
+    RUBIK_MOONROCKS_CLOCK_ID,
+    RUBIK_SPRAY_PAINT_CLOCK_ID,
+    GRANDSTANDER_CLOCK_ID,
+    SPACE_MONO_CLOCK_ID,
+    FJALLA_ONE_CLOCK_ID,
 )
 
 /** How a clock face is drawn while the screen is in AOD. */
@@ -115,6 +134,15 @@ internal object LMOClockCatalog {
         SYNE_MONO_CLOCK_ID -> R.string.clock_synemono_name
         MICRO5_CLOCK_ID -> R.string.clock_micro5_name
         BEVAN_CLOCK_ID -> R.string.clock_bevan_name
+        HANDJET_CLOCK_ID -> R.string.clock_handjet_name
+        SIXTYFOUR_CONVERGENCE_CLOCK_ID -> R.string.clock_sixtyfourconvergence_name
+        JERSEY20_CLOCK_ID -> R.string.clock_jersey20_name
+        BLACK_OPS_ONE_CLOCK_ID -> R.string.clock_blackopsone_name
+        RUBIK_MOONROCKS_CLOCK_ID -> R.string.clock_rubik_moonrocks_name
+        RUBIK_SPRAY_PAINT_CLOCK_ID -> R.string.clock_rubik_spray_paint_name
+        GRANDSTANDER_CLOCK_ID -> R.string.clock_grandstander_name
+        SPACE_MONO_CLOCK_ID -> R.string.clock_spacemono_name
+        FJALLA_ONE_CLOCK_ID -> R.string.clock_fjallaone_name
         else -> R.string.app_name
     }
 
@@ -146,6 +174,15 @@ internal object LMOClockCatalog {
         SYNE_MONO_CLOCK_ID -> R.string.clock_synemono_description
         MICRO5_CLOCK_ID -> R.string.clock_micro5_description
         BEVAN_CLOCK_ID -> R.string.clock_bevan_description
+        HANDJET_CLOCK_ID -> R.string.clock_handjet_description
+        SIXTYFOUR_CONVERGENCE_CLOCK_ID -> R.string.clock_sixtyfourconvergence_description
+        JERSEY20_CLOCK_ID -> R.string.clock_jersey20_description
+        BLACK_OPS_ONE_CLOCK_ID -> R.string.clock_blackopsone_description
+        RUBIK_MOONROCKS_CLOCK_ID -> R.string.clock_rubik_moonrocks_description
+        RUBIK_SPRAY_PAINT_CLOCK_ID -> R.string.clock_rubik_spray_paint_description
+        GRANDSTANDER_CLOCK_ID -> R.string.clock_grandstander_description
+        SPACE_MONO_CLOCK_ID -> R.string.clock_spacemono_description
+        FJALLA_ONE_CLOCK_ID -> R.string.clock_fjallaone_description
         else -> R.string.clock_manrope_description
     }
 
@@ -177,6 +214,15 @@ internal object LMOClockCatalog {
         SYNE_MONO_CLOCK_ID -> R.font.synemono
         MICRO5_CLOCK_ID -> R.font.micro5
         BEVAN_CLOCK_ID -> R.font.bevan
+        HANDJET_CLOCK_ID -> R.font.handjet
+        SIXTYFOUR_CONVERGENCE_CLOCK_ID -> R.font.sixtyfourconvergence
+        JERSEY20_CLOCK_ID -> R.font.jersey20
+        BLACK_OPS_ONE_CLOCK_ID -> R.font.blackopsone
+        RUBIK_MOONROCKS_CLOCK_ID -> R.font.rubikmoonrocks
+        RUBIK_SPRAY_PAINT_CLOCK_ID -> R.font.rubikspraypaint
+        GRANDSTANDER_CLOCK_ID -> R.font.grandstander
+        SPACE_MONO_CLOCK_ID -> R.font.spacemono
+        FJALLA_ONE_CLOCK_ID -> R.font.fjallaone
         else -> R.font.manrope
     }
 
@@ -217,6 +263,17 @@ internal object LMOClockCatalog {
         SYNE_MONO_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_synemono
         MICRO5_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_micro5
         BEVAN_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_bevan
+        HANDJET_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_handjet
+        SIXTYFOUR_CONVERGENCE_CLOCK_ID ->
+            R.dimen.keyguard_clock_line_spacing_scale_sixtyfourconvergence
+        JERSEY20_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_jersey20
+        BLACK_OPS_ONE_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_blackopsone
+        RUBIK_MOONROCKS_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikmoonrocks
+        RUBIK_SPRAY_PAINT_CLOCK_ID ->
+            R.dimen.keyguard_clock_line_spacing_scale_rubikspraypaint
+        GRANDSTANDER_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_grandstander
+        SPACE_MONO_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_spacemono
+        FJALLA_ONE_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_fjallaone
         else -> R.dimen.keyguard_clock_line_spacing_scale
     }
 
@@ -245,9 +302,18 @@ internal object LMOClockCatalog {
         BRICOLAGE_GROTESQUE_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         SYNE_MONO_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         BEVAN_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        HANDJET_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.022f)
+        JERSEY20_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        BLACK_OPS_ONE_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        RUBIK_MOONROCKS_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        RUBIK_SPRAY_PAINT_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        GRANDSTANDER_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
+        SPACE_MONO_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.022f)
+        FJALLA_ONE_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         CAVEAT_CLOCK_ID,
         VT323_CLOCK_ID,
         MICRO5_CLOCK_ID,
+        SIXTYFOUR_CONVERGENCE_CLOCK_ID,
         RUBIK_DOODLE_SHADOW_CLOCK_ID,
         RUBIK_SCRIBBLE_CLOCK_ID -> AodStyle(AodMode.FILLED)
         else -> AodStyle(AodMode.FILLED)
