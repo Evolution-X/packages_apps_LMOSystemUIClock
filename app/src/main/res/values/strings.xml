@@ -120,10 +120,6 @@
     <string name="clock_handjet_name">Handjet</string>
     <string name="clock_handjet_description">Variable pixel-grid display</string>
 
-    <!-- Sixtyfour Clock -->
-    <string name="clock_sixtyfour_name">Sixtyfour</string>
-    <string name="clock_sixtyfour_description">CRT scanline pixel</string>
-
     <!-- Jersey 20 Clock -->
     <string name="clock_jersey20_name">Jersey 20</string>
     <string name="clock_jersey20_description">Chunky sports-jersey pixel</string>

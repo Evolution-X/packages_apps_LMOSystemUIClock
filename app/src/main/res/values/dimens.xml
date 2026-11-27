@@ -71,8 +71,6 @@
     <item name="keyguard_clock_line_spacing_scale_bevan" type="dimen" format="float">0.49</item>
     <!-- Handjet -->
     <item name="keyguard_clock_line_spacing_scale_handjet" type="dimen" format="float">0.67</item>
-    <!-- Sixtyfour -->
-    <item name="keyguard_clock_line_spacing_scale_sixtyfour" type="dimen" format="float">0.95</item>
     <!-- Jersey 20 -->
     <item name="keyguard_clock_line_spacing_scale_jersey20" type="dimen" format="float">0.69</item>
     <!-- Black Ops One -->

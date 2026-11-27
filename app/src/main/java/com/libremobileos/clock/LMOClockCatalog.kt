@@ -39,7 +39,6 @@ const val RUBIK_GLITCH_CLOCK_ID = "RubikGlitchClock"
 const val RUBIK_WET_PAINT_CLOCK_ID = "RubikWetPaintClock"
 
 const val HANDJET_CLOCK_ID = "HandjetClock"
-const val SIXTYFOUR_CLOCK_ID = "SixtyfourConvergenceClock"
 const val JERSEY20_CLOCK_ID = "Jersey20Clock"
 const val BLACK_OPS_ONE_CLOCK_ID = "BlackOpsOneClock"
 const val RUBIK_MOONROCKS_CLOCK_ID = "RubikMoonrocksClock"
@@ -77,7 +76,6 @@ val LMO_CLOCKS = listOf(
     MICRO5_CLOCK_ID,
     BEVAN_CLOCK_ID,
     HANDJET_CLOCK_ID,
-    SIXTYFOUR_CLOCK_ID,
     JERSEY20_CLOCK_ID,
     BLACK_OPS_ONE_CLOCK_ID,
     RUBIK_MOONROCKS_CLOCK_ID,
@@ -135,7 +133,6 @@ internal object LMOClockCatalog {
         MICRO5_CLOCK_ID -> R.string.clock_micro5_name
         BEVAN_CLOCK_ID -> R.string.clock_bevan_name
         HANDJET_CLOCK_ID -> R.string.clock_handjet_name
-        SIXTYFOUR_CLOCK_ID -> R.string.clock_sixtyfour_name
         JERSEY20_CLOCK_ID -> R.string.clock_jersey20_name
         BLACK_OPS_ONE_CLOCK_ID -> R.string.clock_blackopsone_name
         RUBIK_MOONROCKS_CLOCK_ID -> R.string.clock_rubik_moonrocks_name
@@ -175,7 +172,6 @@ internal object LMOClockCatalog {
         MICRO5_CLOCK_ID -> R.string.clock_micro5_description
         BEVAN_CLOCK_ID -> R.string.clock_bevan_description
         HANDJET_CLOCK_ID -> R.string.clock_handjet_description
-        SIXTYFOUR_CLOCK_ID -> R.string.clock_sixtyfour_description
         JERSEY20_CLOCK_ID -> R.string.clock_jersey20_description
         BLACK_OPS_ONE_CLOCK_ID -> R.string.clock_blackopsone_description
         RUBIK_MOONROCKS_CLOCK_ID -> R.string.clock_rubik_moonrocks_description
@@ -215,7 +211,6 @@ internal object LMOClockCatalog {
         MICRO5_CLOCK_ID -> R.font.micro5
         BEVAN_CLOCK_ID -> R.font.bevan
         HANDJET_CLOCK_ID -> R.font.handjet
-        SIXTYFOUR_CLOCK_ID -> R.font.sixtyfour
         JERSEY20_CLOCK_ID -> R.font.jersey20
         BLACK_OPS_ONE_CLOCK_ID -> R.font.blackopsone
         RUBIK_MOONROCKS_CLOCK_ID -> R.font.rubikmoonrocks
@@ -264,7 +259,6 @@ internal object LMOClockCatalog {
         MICRO5_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_micro5
         BEVAN_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_bevan
         HANDJET_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_handjet
-        SIXTYFOUR_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_sixtyfour
         JERSEY20_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_jersey20
         BLACK_OPS_ONE_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_blackopsone
         RUBIK_MOONROCKS_CLOCK_ID -> R.dimen.keyguard_clock_line_spacing_scale_rubikmoonrocks
@@ -302,7 +296,6 @@ internal object LMOClockCatalog {
         SYNE_MONO_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         BEVAN_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         HANDJET_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.022f)
-        SIXTYFOUR_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         JERSEY20_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         BLACK_OPS_ONE_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
         RUBIK_MOONROCKS_CLOCK_ID -> AodStyle(AodMode.OUTLINE, outlineWidthFactor = 0.025f)
